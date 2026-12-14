@@ -1,0 +1,13 @@
+{
+  "app_name": "小李的奇思妙想-巧思工坊",
+  "version": "1.0.0",
+  "tag": "v1.0.0",
+  "platform": "win-x64",
+  "filename": "Xiaoli-QiaosiStudio-v1.0.0-win-x64.zip",
+  "download_url": "https://github.com/ly283370126-cpu/qiaosi-studio-releases/releases/download/v1.0.0/Xiaoli-QiaosiStudio-v1.0.0-win-x64.zip",
+  "site_url": "https://ly283370126-cpu.github.io/qiaosi-studio-releases/",
+  "size_bytes": 128363851,
+  "sha256": "d1ddf5647640b6e699cf41f3af89981a718990e4b67ad9583db2658f27383177",
+  "published_at": "2026-12-14T02:18:48Z",
+  "notes": "小李的奇思妙想-巧思工坊 v1.0.0 首发完整版（Windows x64）：\n- 全量内置 FFmpeg 9.1 / FFprobe，解压双击「小李的奇思妙想-巧思工坊.exe」免环境即用；\n- 左侧 ≤10 组纯文件夹队列排列（点击钻取内部视频、一键返回、一键加载尾镜目录）；\n- 默认 20 条、每 5 条轮换 4 套花字与剪映缓存 BGM、60fps、1080×1920、0.28s 叠化、前 3s 角标、底部免责声明与合规过滤（全项界面可调）；\n- 全面优化放大/缩小与高 DPI 窗口适配，右上角窗口控制按钮永久固定；\n- 左上角「小李的奇思妙想-巧思工坊」可交互木纹牌匾（敲 5 下碎裂蹦出卡通皮卡丘）；\n- 内置软件自动检查更新与一键在线热升级（升级时完整保留配置与成片）。"
+}
