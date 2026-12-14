@@ -1,13 +1,13 @@
 {
   "app_name": "小李的奇思妙想-巧思工坊",
-  "version": "1.0.2",
-  "tag": "v1.0.2",
+  "version": "1.1.0",
+  "tag": "v1.1.0",
   "platform": "win-x64",
-  "filename": "Xiaoli-QiaosiStudio-v1.0.2-win-x64.zip",
-  "download_url": "https://github.com/ly283370126-cpu/qiaosi-studio-releases/releases/download/v1.0.2/Xiaoli-QiaosiStudio-v1.0.2-win-x64.zip",
+  "filename": "Xiaoli-QiaosiStudio-v1.1.0-win-x64.zip",
+  "download_url": "https://github.com/ly283370126-cpu/qiaosi-studio-releases/releases/download/v1.1.0/Xiaoli-QiaosiStudio-v1.1.0-win-x64.zip",
   "site_url": "https://ly283370126-cpu.github.io/qiaosi-studio-releases/",
-  "size_bytes": 129262154,
-  "sha256": "79855201869b9d1a8d0ac8c59c00de5e14418081d0233b0902463e7768a763cb",
-  "published_at": "2026-12-14T06:17:45Z",
-  "notes": "极速与精度全面强化：1) 拖入文件夹秒出总进度条+每卡独立上传进度动画，砍掉导入期冗余同步抽缩略图，提速 5～10 倍；2) 新增独立持久化分析记录目录 cache/media_records/，下次导入相同素材或文件夹零探测⚡缓存秒读；3) 参考视频拆镜全面提速（NumPy 向量化+三路并发解码+并发抽图+信号持久化缓存）；4) AI 拆镜彻底告别闭眼盲猜：打通反重力 agy.exe 真实多模态看图、生成切前切后成对对比拼图+全景时间轴，逐一剔除运镜误切并精准吸附真实视觉峰值帧。"
+  "size_bytes": 130597425,
+  "sha256": "6f2dbc089c6a2b070726fb385121cd2dd2eb50229c319054973680d9a7c54c18",
+  "published_at": "2026-12-14T08:28:16Z",
+  "notes": "新版本重磅升级：1）全量挂载本机剪映缓存（字体、原版花字 effectStyle.json、动态贴纸、LUT 滤镜、屏幕特效、健康配乐与音效，自动剔除损坏与异常声道音频），并在「2 后期精修」支持剪映原生花字双底预览、音乐搜索与内联 AI 配音试听/合成；2）新增 80 款纯正普通话男女声 AI 配音引擎（40 女 + 40 男，支持自动分句、静音裁剪、限速控时与响度归一化）；3）新增云盘多目录扫描/快载索引与语义分类池自动匹配（内置双重合规拦截、季节筛选与在盘校验）；4）全新「3 一条龙出片」工作台：只给文案即可全自动完成配音、选材、花字与单进程 NVENC 批量成片；5）四大轮换参数完全解耦，可独立自由设置每几条换文案、花字、音乐与 AI 配音（填 0 表示固定不换）。"
 }
