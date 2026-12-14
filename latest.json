@@ -1,13 +1,13 @@
 {
   "app_name": "小李的奇思妙想-巧思工坊",
-  "version": "1.0.1",
-  "tag": "v1.0.1",
+  "version": "1.0.2",
+  "tag": "v1.0.2",
   "platform": "win-x64",
-  "filename": "Xiaoli-QiaosiStudio-v1.0.1-win-x64.zip",
-  "download_url": "https://github.com/ly283370126-cpu/qiaosi-studio-releases/releases/download/v1.0.1/Xiaoli-QiaosiStudio-v1.0.1-win-x64.zip",
+  "filename": "Xiaoli-QiaosiStudio-v1.0.2-win-x64.zip",
+  "download_url": "https://github.com/ly283370126-cpu/qiaosi-studio-releases/releases/download/v1.0.2/Xiaoli-QiaosiStudio-v1.0.2-win-x64.zip",
   "site_url": "https://ly283370126-cpu.github.io/qiaosi-studio-releases/",
-  "size_bytes": 129226483,
-  "sha256": "6b81496fbef529fdc3d743bc866629400323961f75016e64c753b9573b10d96a",
-  "published_at": "2026-12-14T04:34:04Z",
-  "notes": "全量换装「新青年体」字体（官网、桌面界面与成片花字三端统一）；极简精简文字，全面升级综艺演播厅动效、动态占位图标、一键分析激光扫描与批出礼花粒子特效。"
+  "size_bytes": 129262154,
+  "sha256": "79855201869b9d1a8d0ac8c59c00de5e14418081d0233b0902463e7768a763cb",
+  "published_at": "2026-12-14T06:17:45Z",
+  "notes": "极速与精度全面强化：1) 拖入文件夹秒出总进度条+每卡独立上传进度动画，砍掉导入期冗余同步抽缩略图，提速 5～10 倍；2) 新增独立持久化分析记录目录 cache/media_records/，下次导入相同素材或文件夹零探测⚡缓存秒读；3) 参考视频拆镜全面提速（NumPy 向量化+三路并发解码+并发抽图+信号持久化缓存）；4) AI 拆镜彻底告别闭眼盲猜：打通反重力 agy.exe 真实多模态看图、生成切前切后成对对比拼图+全景时间轴，逐一剔除运镜误切并精准吸附真实视觉峰值帧。"
 }
