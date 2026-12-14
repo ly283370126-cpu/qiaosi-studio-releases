@@ -1210,9 +1210,14 @@
             <span>② 下载剪映视觉缓存包</span>
             <span id="dg-meta-assets" class="dl-choice-meta">--</span>
           </a>
+          <button id="dg-btn-copy-ai" class="dl-choice-btn is-alt" type="button" hidden style="border-style:dashed">
+            <span id="dg-ai-btn-title">③ 复制内置 DeepSeek 共享串</span>
+            <span class="dl-choice-meta">QS-AI1 · 密文</span>
+          </button>
         </div>
         <div class="dl-tip" id="dg-tip">
-          挂载方法：打开软件 →「3 一条龙出片」→「导入缓存包」，选择该 zip 并输入同一密码即可自动挂载（含 240 款原版花字、56 个 LUT、857 条音效、30 首健康音乐、73 个屏幕特效、180 个动态贴纸；80 款 AI 配音联网即用）。
+          挂载方法：打开软件 →「3 一条龙出片」→「导入缓存包」，选择该 zip 并输入同一密码即可自动挂载（含 240 款原版花字、56 个 LUT、857 条音效、30 首健康音乐、73 个屏幕特效、180 个动态贴纸；80 款 AI 配音联网即用）。<br>
+          AI 启用：打开 v1.4.0 →「AI 配置」→ 输入同一口令点「解锁并启用」即可直连 DeepSeek（无需粘贴长串）。
         </div>
       </div>
     </div>
@@ -1483,7 +1488,27 @@
           $("dg-meta-assets").textContent = aMb + " · 加密";
           $("dg-link-assets").hidden = false;
         }
+        const aiBtn = $("dg-btn-copy-ai");
+        if (aiBtn) {
+          if (pl.ai_share_token) {
+            const lbl = pl.ai_label || "DeepSeek AI";
+            $("dg-ai-btn-title").textContent = "③ 复制 " + lbl + " 共享串";
+            aiBtn.hidden = false;
+          } else {
+            aiBtn.hidden = true;
+          }
+        }
       }
+      $("dg-btn-copy-ai")?.addEventListener("click", async () => {
+        const tok = unlockedPayload?.ai_share_token || "";
+        if (!tok) return;
+        try {
+          await navigator.clipboard.writeText(tok);
+          showToast("✓ 已复制 QS-AI1 加密共享配置串");
+        } catch {
+          prompt("请手动复制下方加密共享配置串：", tok);
+        }
+      });
       function openGateModal() {
         dgBg.hidden = false;
         dgErr.textContent = "";

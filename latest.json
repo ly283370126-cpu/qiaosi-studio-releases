@@ -1,15 +1,15 @@
 {
   "app_name": "小李的奇思妙想-巧思工坊",
-  "version": "1.3.0",
-  "tag": "v1.3.0",
+  "version": "1.4.0",
+  "tag": "v1.4.0",
   "platform": "win-x64",
-  "filename": "Xiaoli-QiaosiStudio-v1.3.0-win-x64.zip",
-  "download_url": "https://github.com/ly283370126-cpu/qiaosi-studio-releases/releases/download/v1.3.0/Xiaoli-QiaosiStudio-v1.3.0-win-x64.zip",
+  "filename": "Xiaoli-QiaosiStudio-v1.4.0-win-x64.zip",
+  "download_url": "https://github.com/ly283370126-cpu/qiaosi-studio-releases/releases/download/v1.4.0/Xiaoli-QiaosiStudio-v1.4.0-win-x64.zip",
   "site_url": "https://ly283370126-cpu.github.io/qiaosi-studio-releases/",
-  "size_bytes": 133651300,
-  "sha256": "358d5e1199766f903cf3d1ad8f3ccb53671e72ea751ad9df7c5f078e9ee5239a",
-  "published_at": "2026-12-14T10:45:18Z",
-  "notes": "重大升级 v1.3.0：1）新增「加密共享 AI API 配置串（QS-AI1:...）」：使用 PBKDF2-SHA256 + AES-256-GCM 加密，其他电脑打开「AI 设置」粘贴共享串并输口令即可一键自动连上 Gemini/DeepSeek/OpenAI 兼容接口并测速，绝不泄密到公开仓；2）新增「自适应硬件算力探测 + 实时资源守护进程（core/hw_scheduler.py）」：自动识别任意电脑 CPU/内存/显卡显存与最快硬编码器（NVENC/QSV/AMF/libx264），默认开启「自动守护满速」动态榨干高配机器算力（最高 6 路并发！），实时监控内存与显存防爆仓，遇 OOM/NVENC 异常自动降档重试保整批零崩溃；3）阶段 0 花字字幕预绘升级多核并发 + 单条故障隔离；4）隔离并发任务临时目录防互删。",
+  "size_bytes": 133656607,
+  "sha256": "8b00e62ff18956d0d046eb673dd5c0cf0ae43de1756cbf15648bd900175c905f",
+  "published_at": "2026-12-14T11:24:01Z",
+  "notes": "重大升级 v1.4.0：1）新增「一键解锁内置共享 DeepSeek AI（deepseek-flash）」：采用 PBKDF2-SHA256 + AES-256-GCM 密文内置（零明文 Key / 零明文口令），打开软件「AI 配置」只需输入安装口令即可一键启用并自动测通，无需手动粘贴长串；2）支持通过线上 latest.json 双重加密载荷热更新共享 AI 密钥，后续轮换无需重发安装包；3）DeepSeek deepseek-flash 快速模式自动关闭多余思考开销（响应更快、大幅省额度），并兼容老版手动粘贴 QS-AI1:... 共享串；4）官网解锁弹窗新增「复制内置 DeepSeek 共享串」按钮。",
   "has_assets_pack": true,
   "assets_size_bytes": 367100087,
   "assets_summary": {
@@ -24,8 +24,8 @@
   "download_gate": {
     "alg": "PBKDF2-SHA256+AES-256-GCM",
     "iter": 150000,
-    "salt": "lNMUJAbmpjp9fCoQ6QzwsQ==",
-    "iv": "0WQQe3GHjnpgkctj",
-    "ct": "NhqOTErXS0aRu4/dW2T7xkVQsQWtZYMnYJhruUJTdi3iR1dtRvn5CI6dCTmeEfJw2NKfqN+vV7KsvKPmUOkSTA3VGTksfZ4y0xB5EnXgotq2GdLsVqV7Movlm2Yk3loHKzJJnVIJ3YjKJcgpYndkOU5a+zn1SpXJoFeXpsGuDFzK7iKazgrtx3XYO3QoiRQw81Nc7EmWRWvBbg1XH+FaC/cW1jPk7Tq0NBpl6vhmIBYQJXVfhCoLOfkvGPWC87UsBCM0B710kg+IGVdxDAdDiSrikPzkWiyEqqKpjqY9Fb0/fKBq/hy1t93hF4eSyHXx36tZ9EQ/zCJYD7pZh8w0FhbcM/4zE4PunPpPMGXvKGkxuLzqigsWiRGqG1us2TnBDv9BLl5iCI8Q0beqzWi5qj3cXGRBsM8rhTcU8iufhiNOrEJxrIfD7WQNjggYcJpgwhlQy1EB8VjpdnCTfFBOUWNZalxgg4PlyDVVGxYT6dP1AwuLiNNBzpwJS4qMhdWU13Mhk7ENKkeNbp+3mOigC3aU3+A40/hrAlIcZg+iGbwOqxfbe7AMiU/GKQj6DKDwd82+b2oHxqCXdTQsi+rYzIGXAp4uAbYQt+udU25mOSzCmawRARDV0O9l4I4PNyXFyWn890QLIW/9zw3FIUmOFydqkzp2QJfggH3HwxOIuZFHGN8mQBLRoqlYz5JNzraaR52tcAsvmJhSz9I/BK14momrkm3UvP7NKNZXmofG5GhV49Ol5ZyX93qQycq3+8x0NPzrt9TR3Yu5RxP5k4l0DnGSWfFErNJtzDP6PqPSFLVuZPPjkcKBfKDv0vbMslXjgVJmOtbf8oR5Iz0k6/lygzUXV7tjOQxamPolczK9RJuFa8Lg8TYwLbySxXO+Ub8xJeTFJ6cOz+HbiifBVUZIUZbUAJVwTPXBn4V/4DpWQmbDzM2A75lcWA7+yH3ZQTedc23CprYJZwpjfbNQa/PBhEZpRd7lyXdJXqWz3iS7QrVphwgxb+fq2kgBqdLOMlA="
+    "salt": "DbGUUMELgFEfJeqWXI2EMA==",
+    "iv": "6SoHLNyt2rkMR+lr",
+    "ct": "i4AzW88MBBMkiamVJBPrlgPlugJa2Uy2dJrnZgw6+hY30O/yIEQkXR4vwqI8CfkaLnFjfWnBaDlRcWu/wOzT4OX7eYf8sYVbtDxaRfIPqRHXKt6clh1iApqlE9iHpKPR+j0xgUnJVeRFmJxUTQfN4x+oAqusNIyfPFOuV1qkAUcg/w5d/W+Zd9/UyCLS+aNk5rm0aB2xA4J2h8Dnhvl9PvAP2mq/sRUwbn+h0b/mcyWfN+fOalwG1WY8qRr45O2DQgddFBRGGpAKeuJarLDSixwVWUIc2q2JWS4aEX75hyAz7EtFXNORfiIXlJMZG1cZg5ZXxJ20aVLYRapeY45Ad725LUVYTO9OcSfQ7ABy316c3ueFiyNKQ/JCyW9Zgpjw5IpMsxnC9SHXFB16wF7Ni3uS5s6BVSwUpyKu1qLfM6/Z8yzjZQMENHz+GFSe6Fj7+Var96oB12qy+JN8d5hy5bpTahzG2owwmTahtbbp6/fqdsUVYmWq1hSfWmiyKBjCvCqbqKrfUDGs7vgTozl4jPe/3n3ERIft69OX3TZ0BqPAZ+3OfELFfKKOrmGZ2lThzD9u+XBG9WVgxE0b9TwI1sd34ncmz+dFY5dr1AUv4PiJKFBWw7/scQZQC77WMjL3XZSP0Q3/+6hL3MeYEQPQQYITsXjBL2WDsPyAyG2Q6Z7cNEu0zr8Pe+8km4Q/lf9RoDM8JxnExBSEzFNED2W4qYD78Ixc2mfG0ixmyvB31RVs20yTkEpG27C2MvOSR6Scr/Jx3KwkP41VtTeWIxMYUpHY9DZ9GYnlPNNWGCZmK3oxshB27zlliN40Bwb4IHvAoDkq+GbYi/3DMHdi8ORszrl668TE5+6BkdInlMcNCgIQVHYOPlMAdZpd36ODuGvbqZGw/5pUVlibdjXpTbS2nyyH4gFagPmEYu2pD48VWBYpfIM0sw0TbcOTH6XLT0bVc/2Y7AdhiBqzaTwq/VsIlq8oHf6Y8oj8czanCbaQ+xR4w3qGdemOkSw4/akxH3u/qg+Y6Eap5qrWK/Cf2GTmspNxzecSJ17uxSWHjP0rh8OKK80VjyjbcKTPnn3iFuLfz4dlYbjiZZ+aOphmk5I7bQnSLo3lZqmsxrP9I0hbnUsYQuFyNB7/pErwy2yAe8tgkJ+k6u6Pa1yJs4Tn+lDM5/frfd+uDpril5VyFEzs1PRdg2mbvv/QlgvfHKQBu+8O3Sm+uk5CE6cldqns0dDFPhy2W0TEw7+BUbAZlmd9u494F5OlrV5fqGZ0mWlmQYMKFiGHsLMY+1BR2BmoLPLDEamX5FIIeAMDIPOYhRFw4630p+mtgbXUAj17jADNTF0Nd/b2q/JnQmyXFqeSckFfv4+qPdf+GYp2ep5vHBi0AFIaIW1XoaaSncYfmauyR3KZBTBbPUS5JHEU7doX/gXjI1OpneMX+OhaOn8af4+h9XDmh4mQwHGMSv110fxzKkRvfSUXR717wjrNsT4yvR9emGZ9dCR99bbrbfXXSEz9QS6R+1kBdTJrfxwWQpkE3GYy8i5WPbt1DoMNOmgN9sK7wMcLvL7dPhjN5l5AION+hfA+zBBru+I+oaSl+DopFetN97NSm+FQ5FYeCFJZuPVRzVVQH9eO4qVGxubiEiYQopS5F9DKZFiZDL8gJy6qOmfrBcf2AxBieVivt6+0SzbeSedqO/IcQuZwfT7m94bPcnbf0A=="
   }
 }
