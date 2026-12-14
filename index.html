@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>小李的奇思妙想-巧思工坊 · Windows x64 综艺感官方下载站</title>
+  <title>小李的奇思妙想-巧思工坊 · Windows x64</title>
   <style>
     :root {
       --bg: #FFFBF2;
@@ -11,10 +11,10 @@
       --surface: #FFFFFF;
       --surface-tint: #FFF7E4;
       --ink: #1E1E22;
-      --text: #1B1B1F;
-      --text-2: #52525E;
-      --text-3: #7A7A88;
-      --dot: rgba(30, 30, 34, 0.10);
+      --text: #18181C;
+      --text-2: #575766;
+      --text-3: #838394;
+      --dot: rgba(30, 30, 34, 0.085);
       --yellow: #FFD60A;
       --yellow-soft: #FFF3B0;
       --pink: #FF3E8A;
@@ -24,25 +24,26 @@
       --green: #14C37A;
       --green-soft: #D7F9E9;
       --spring: cubic-bezier(0.22, 1.35, 0.36, 1);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
       --bd: 2.5px solid var(--ink);
       --sh: 5px 5px 0 var(--ink);
     }
     html[data-theme="dark"] {
-      --bg: #13131A;
-      --bg-subtle: #1B1C27;
-      --surface: #1F202D;
-      --surface-tint: #262738;
-      --ink: #0B0B10;
-      --text: #FAF9F5;
-      --text-2: #C2C5D6;
-      --text-3: #8C91A8;
-      --dot: rgba(255, 255, 255, 0.08);
+      --bg: #0E0F16;
+      --bg-subtle: #171925;
+      --surface: #1B1D2B;
+      --surface-tint: #222536;
+      --ink: #07070B;
+      --text: #F8F8FA;
+      --text-2: #B6BCD0;
+      --text-3: #7E849C;
+      --dot: rgba(255, 255, 255, 0.065);
       --yellow-soft: rgba(255, 214, 10, 0.16);
       --pink-soft: rgba(255, 62, 138, 0.18);
       --cyan-soft: rgba(34, 199, 232, 0.18);
       --green-soft: rgba(20, 195, 122, 0.18);
-      --bd: 2px solid rgba(255, 255, 255, 0.22);
-      --sh: 5px 5px 0 rgba(0, 0, 0, 0.65);
+      --bd: 2px solid rgba(255, 255, 255, 0.2);
+      --sh: 5px 5px 0 rgba(0, 0, 0, 0.72);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -50,470 +51,470 @@
     body {
       min-height: 100vh;
       background-color: var(--bg);
-      background-image: radial-gradient(var(--dot) 1.5px, transparent 1.5px);
-      background-size: 18px 18px;
+      background-image: radial-gradient(var(--dot) 1.4px, transparent 1.4px);
+      background-size: 20px 20px;
       color: var(--text);
       font-family: "Microsoft YaHei UI", "PingFang SC", "Segoe UI", system-ui, sans-serif;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
-      transition: background-color 260ms ease, color 260ms ease;
+      transition: background-color 300ms ease, color 300ms ease;
     }
 
-    /* 顶部综艺演播厅滚动跑马灯 */
-    .marquee-bar {
-      width: 100%;
-      background: #1E1E22;
-      color: #FFD60A;
-      border-bottom: 2.5px solid #1E1E22;
-      overflow: hidden;
-      white-space: nowrap;
-      padding: 7px 0;
-      font-size: 12px;
-      font-weight: 900;
-      letter-spacing: 0.06em;
-    }
-    .marquee-track {
-      display: inline-flex;
-      gap: 32px;
-      animation: marqueeScroll 28s linear infinite;
-    }
-    .marquee-bar:hover .marquee-track { animation-play-state: paused; }
-    .marquee-item { display: inline-flex; align-items: center; gap: 10px; }
-    .marquee-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--pink); }
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+    /* 顶部滚动进度流光条（大厂级质感） */
+    .scroll-progress {
+      position: fixed;
+      top: 0; left: 0; height: 3.5px; width: 0%;
+      background: linear-gradient(90deg, var(--yellow), var(--pink), var(--cyan));
+      z-index: 200;
+      transition: width 60ms linear;
     }
 
-    /* 悬浮碎片 & 礼花特效层 */
-    #fx-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 9999;
+    /* 背景景深 Canvas 粒子与极光呼吸球 */
+    #bg-canvas {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 0;
     }
-    .fx-piece {
-      position: fixed;
-      animation: fxFly var(--dur, 760ms) cubic-bezier(0.18, 0.72, 0.34, 1) forwards;
+    .glow-orb {
+      position: fixed; border-radius: 50%; filter: blur(110px);
+      opacity: 0.22; pointer-events: none; z-index: 0;
+      animation: orbFloat 14s ease-in-out infinite alternate;
     }
-    .fx-shard {
-      border-radius: 3px;
-      border: 1.5px solid #3B2410;
-      background: linear-gradient(135deg, #FBE2A4 0%, #D8A44F 100%);
+    .glow-orb.o1 { width: 460px; height: 460px; top: -120px; right: -80px; background: var(--cyan); }
+    .glow-orb.o2 { width: 420px; height: 420px; bottom: -140px; left: -100px; background: var(--pink); animation-delay: -5s; }
+    .glow-orb.o3 { width: 340px; height: 340px; top: 40%; left: 45%; background: var(--yellow); opacity: 0.14; animation-delay: -9s; }
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(36px, -28px) scale(1.12); }
     }
-    .fx-confetti {
-      border-radius: 3px;
-      border: 1.5px solid #1E1E22;
+
+    /* 顶部极简演播厅滚动条 */
+    .marquee {
+      position: relative; z-index: 10;
+      background: #18181D; color: var(--yellow);
+      border-bottom: 2px solid #1E1E22;
+      overflow: hidden; white-space: nowrap;
+      padding: 6px 0; font-size: 11.5px; font-weight: 900; letter-spacing: 0.08em;
     }
+    .marquee-track { display: inline-flex; gap: 36px; animation: mq 22s linear infinite; }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    .mq-i { display: inline-flex; align-items: center; gap: 9px; }
+    .mq-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--pink); }
+    @keyframes mq { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+    /* 特效粒子层 */
+    #fx-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 9999; }
+    .fx-piece { position: fixed; animation: fxFly var(--dur, 760ms) var(--ease-out) forwards; }
+    .fx-shard { border-radius: 3px; border: 1.5px solid #3B2410; background: linear-gradient(135deg, #FBE2A4, #D8A44F); }
+    .fx-confetti { border-radius: 3px; border: 1.5px solid #1E1E22; }
     @keyframes fxFly {
-      0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+      0% { opacity: 1; transform: translate(0,0) rotate(0) scale(1); }
       75% { opacity: 1; }
-      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.35); }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.3); }
     }
 
     .wrap {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 20px 22px 84px;
-      position: relative;
-      z-index: 2;
+      position: relative; z-index: 2;
+      max-width: 1180px; margin: 0 auto; padding: 18px 24px 72px;
     }
 
-    /* 吸顶演播厅导航栏 */
+    /* 吸顶毛玻璃导航栏 */
     .topbar {
-      position: sticky;
-      top: 12px;
-      z-index: 60;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding: 10px 16px;
-      border-radius: 18px;
-      background: color-mix(in srgb, var(--surface) 92%, transparent);
-      backdrop-filter: blur(14px);
-      border: var(--bd);
-      box-shadow: var(--sh);
-      margin-bottom: 38px;
+      position: sticky; top: 12px; z-index: 80;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px;
+      padding: 9px 14px; border-radius: 18px;
+      background: color-mix(in srgb, var(--surface) 86%, transparent);
+      backdrop-filter: blur(18px);
+      border: var(--bd); box-shadow: var(--sh);
+      margin-bottom: 44px;
+      transition: transform 240ms var(--ease-out), box-shadow 240ms ease;
     }
-    .brand-zone { display: inline-flex; align-items: center; gap: 10px; }
 
-    /* 软件同款可碎木纹牌匾 */
+    /* 可碎木纹牌匾 + 皮卡丘彩蛋 */
+    .brand-zone { display: inline-flex; align-items: center; }
     .signboard {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 14px;
-      border-radius: 12px;
+      position: relative; display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 14px; border-radius: 12px;
       background:
         repeating-linear-gradient(92deg, rgba(146,92,36,0.08) 0 12px, rgba(255,244,214,0.14) 12px 26px),
         linear-gradient(180deg, #FBE2A4 0%, #EAC071 58%, #D8A44F 100%);
       border: 2.5px solid #3B2410;
-      box-shadow: 0 3.5px 0 #3B2410, inset 0 1px 0 rgba(255,255,255,0.55);
-      cursor: pointer;
-      overflow: hidden;
+      box-shadow: 0 3px 0 #3B2410, inset 0 1px 0 rgba(255,255,255,0.55);
+      cursor: pointer; overflow: hidden;
       transition: transform 220ms var(--spring);
     }
     html[data-theme="dark"] .signboard {
-      background: linear-gradient(180deg, #563B20 0%, #362210 100%);
-      border-color: var(--yellow);
-      box-shadow: 0 3.5px 0 #0A0805;
+      background: linear-gradient(180deg, #563B20, #34200E);
+      border-color: var(--yellow); box-shadow: 0 3px 0 #090705;
     }
-    .signboard:hover { transform: translateY(-2px) rotate(-0.8deg); }
-    .signboard.is-hit { animation: signShake 220ms ease both; }
-    @keyframes signShake {
-      0% { transform: translate(0,0) rotate(0); }
-      25% { transform: translate(-4px,1px) rotate(-2.5deg); }
-      55% { transform: translate(4px,-1px) rotate(2.2deg); }
-      100% { transform: translate(0,0) rotate(0); }
+    .signboard:hover { transform: translateY(-2px) rotate(-1deg); }
+    .signboard.is-hit { animation: shake 220ms ease both; }
+    @keyframes shake {
+      0%{transform:translate(0,0) rotate(0)}
+      25%{transform:translate(-4px,1px) rotate(-2.6deg)}
+      55%{transform:translate(4px,-1px) rotate(2.4deg)}
+      100%{transform:translate(0,0) rotate(0)}
     }
-    .sign-rivet {
-      position: absolute; width: 5px; height: 5px; border-radius: 50%;
-      background: #6B4423; border: 1px solid #2A1708; pointer-events: none;
-    }
-    .r-tl { top: 3px; left: 4px; } .r-tr { top: 3px; right: 4px; }
-    .r-bl { bottom: 3px; left: 4px; } .r-br { bottom: 3px; right: 4px; }
+    .rivet { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #6B4423; border: 1px solid #2A1708; pointer-events: none; }
+    .r-tl{top:3px;left:4px}.r-tr{top:3px;right:4px}.r-bl{bottom:3px;left:4px}.r-br{bottom:3px;right:4px}
     .sign-cracks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
-    .crack-path { fill: none; stroke: #2B1708; stroke-width: 2.3; stroke-linecap: round; opacity: 0; transition: opacity 120ms; }
-    html[data-theme="dark"] .crack-path { stroke: #FFF3C4; }
-    .signboard.lvl-1 .c1,
-    .signboard.lvl-2 .c1, .signboard.lvl-2 .c2,
+    .crack { fill: none; stroke: #2B1708; stroke-width: 2.3; stroke-linecap: round; opacity: 0; transition: opacity 120ms; }
+    html[data-theme="dark"] .crack { stroke: #FFF3C4; }
+    .signboard.lvl-1 .c1, .signboard.lvl-2 .c1, .signboard.lvl-2 .c2,
     .signboard.lvl-3 .c1, .signboard.lvl-3 .c2, .signboard.lvl-3 .c3,
     .signboard.lvl-4 .c1, .signboard.lvl-4 .c2, .signboard.lvl-4 .c3, .signboard.lvl-4 .c4 { opacity: 0.94; }
-    .brand-text {
-      position: relative; z-index: 1;
-      font-size: 16px; font-weight: 900; white-space: nowrap;
-      display: inline-flex; align-items: center; gap: 2px;
-    }
+    .brand-title { position: relative; z-index: 1; font-size: 15.5px; font-weight: 900; white-space: nowrap; display: inline-flex; gap: 2px; }
     .hz-a, .hz-b, .hz-d { -webkit-text-stroke: 3px #1E1E22; paint-order: stroke fill; }
-    .hz-a { color: var(--yellow); }
-    .hz-d { color: #FFFFFF; }
-    .hz-b { color: var(--pink); }
-    .crack-pill {
-      position: relative; z-index: 3;
-      padding: 1px 6px; border-radius: 99px; background: var(--pink); color: #fff;
-      border: 1.5px solid #1E1E22; font-size: 10px; font-weight: 900;
-    }
+    .hz-a { color: var(--yellow); } .hz-d { color: #fff; } .hz-b { color: var(--pink); }
+    .crack-tag { position: relative; z-index: 3; padding: 1px 6px; border-radius: 99px; background: var(--pink); color: #fff; border: 1.5px solid #1E1E22; font-size: 10px; font-weight: 900; }
 
-    /* 碎裂后蹦出的矢量皮卡丘 */
     .pika-box {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 3px 8px 3px 5px; border-radius: 14px;
-      background: linear-gradient(120deg, #FFF7CC 0%, #FFE45E 60%, #FFD60A 100%);
+      background: linear-gradient(120deg, #FFF7CC, #FFD60A);
       border: 2.5px solid #1E1E22; box-shadow: 3px 3px 0 #1E1E22;
-      animation: popSpring 460ms var(--spring) both;
+      animation: popIn 460ms var(--spring) both;
     }
-    .pika-box.is-zap { animation: signShake 260ms ease both; box-shadow: 0 0 18px var(--yellow), 3px 3px 0 #1E1E22; }
+    .pika-box.is-zap { animation: shake 260ms ease both; box-shadow: 0 0 22px var(--yellow), 3px 3px 0 #1E1E22; }
     .pika-btn { display: inline-flex; align-items: center; gap: 6px; border: none; background: transparent; cursor: pointer; text-align: left; }
     .pika-txt { font-size: 11.5px; font-weight: 900; color: #1E1E22; line-height: 1.2; }
     .pika-txt small { display: block; font-size: 10px; color: #B42318; }
-    .pika-reset {
-      width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid #1E1E22;
-      background: #fff; color: #1E1E22; font-weight: 900; cursor: pointer;
-    }
+    .pika-reset { width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid #1E1E22; background: #fff; font-weight: 900; cursor: pointer; }
     .pika-reset:hover { background: var(--cyan); }
-    @keyframes popSpring {
-      0% { opacity: 0; transform: scale(0.35) rotate(-10deg); }
-      70% { opacity: 1; transform: scale(1.08) rotate(2deg); }
-      100% { opacity: 1; transform: scale(1) rotate(0); }
-    }
+    @keyframes popIn { 0%{opacity:0;transform:scale(.35) rotate(-10deg)} 70%{opacity:1;transform:scale(1.08) rotate(2deg)} 100%{opacity:1;transform:scale(1) rotate(0)} }
 
-    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .onair-tag {
+    .nav-r { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ver-pill {
       display: inline-flex; align-items: center; gap: 6px;
-      padding: 5px 11px; border-radius: 99px;
+      padding: 5px 12px; border-radius: 99px;
       background: var(--pink-soft); color: var(--pink);
       border: 2px solid #1E1E22; font-size: 11.5px; font-weight: 900;
     }
-    .onair-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--pink); animation: blink 1.2s infinite; }
-    @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.25;} }
-    .nav-btn {
-      padding: 6px 12px; border-radius: 10px; border: 2px solid transparent;
-      background: transparent; color: var(--text); font-size: 12.5px; font-weight: 800;
-      text-decoration: none; cursor: pointer; transition: all 160ms var(--spring);
-    }
-    .nav-btn:hover { background: var(--yellow-soft); border-color: #1E1E22; color: #1E1E22; transform: translateY(-1px); }
+    .pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--pink); animation: pulse 1.3s infinite; }
+    @keyframes pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.4);opacity:.4} }
     .theme-btn {
       width: 34px; height: 34px; border-radius: 10px; border: 2px solid var(--ink);
-      background: var(--surface-tint); color: var(--text); font-size: 15px; cursor: pointer;
+      background: var(--surface-tint); font-size: 15px; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center;
-      box-shadow: 2px 2px 0 var(--ink); transition: transform 180ms var(--spring);
+      box-shadow: 2px 2px 0 var(--ink); transition: transform 220ms var(--spring);
     }
-    .theme-btn:hover { transform: translate(-1px, -1px) rotate(12deg); }
+    .theme-btn:hover { transform: translate(-1px,-1px) rotate(18deg); }
 
-    /* Hero 双栏大舞台 */
+    /* Hero 极简大标题 + 动态剪辑引擎舞台 */
     .hero {
-      display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
-      gap: 28px;
-      align-items: center;
-      margin-bottom: 56px;
+      display: grid; grid-template-columns: 1fr 1.04fr; gap: 34px; align-items: center;
+      margin-bottom: 52px;
     }
-    @media (max-width: 920px) {
-      .hero { grid-template-columns: 1fr; }
-    }
-    .sticker-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 5px 14px; border-radius: 10px;
+    @media (max-width: 920px) { .hero { grid-template-columns: 1fr; } }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 13px; border-radius: 10px;
       background: var(--yellow); color: #1E1E22;
       border: 2.5px solid #1E1E22; box-shadow: 3px 3px 0 var(--pink);
-      font-size: 12.5px; font-weight: 900; transform: rotate(-1.4deg);
+      font-size: 12px; font-weight: 900; transform: rotate(-1.5deg);
+      margin-bottom: 18px;
+      animation: floatBob 3.6s ease-in-out infinite;
+    }
+    @keyframes floatBob { 0%,100%{transform:rotate(-1.5deg) translateY(0)} 50%{transform:rotate(-0.6deg) translateY(-4px)} }
+
+    .hero-h1 {
+      font-size: clamp(36px, 5vw, 60px);
+      font-weight: 900; line-height: 1.12; letter-spacing: -0.02em;
       margin-bottom: 18px;
     }
-    .hero-title {
-      font-size: clamp(32px, 4.4vw, 52px);
-      font-weight: 900; line-height: 1.18; margin-bottom: 16px;
+    .hero-h1 .w1 {
+      display: inline-block; color: var(--yellow);
+      -webkit-text-stroke: 4.5px #1E1E22; paint-order: stroke fill;
+      filter: drop-shadow(3.5px 3.5px 0 var(--pink));
     }
-    .hero-title .pop-word {
-      display: inline-block;
-      color: var(--yellow);
-      -webkit-text-stroke: 4.5px #1E1E22;
-      paint-order: stroke fill;
-      filter: drop-shadow(3px 3px 0 var(--pink));
+    .hero-h1 .w2 {
+      display: inline-block; color: var(--cyan);
+      -webkit-text-stroke: 4.5px #1E1E22; paint-order: stroke fill;
+      filter: drop-shadow(3.5px 3.5px 0 #1E1E22);
     }
-    .hero-title .pop-word-2 {
-      display: inline-block;
-      color: var(--cyan);
-      -webkit-text-stroke: 4.5px #1E1E22;
-      paint-order: stroke fill;
-      filter: drop-shadow(3px 3px 0 #1E1E22);
+    .hero-sub {
+      font-size: 15.5px; font-weight: 700; color: var(--text-2);
+      margin-bottom: 26px; display: flex; flex-wrap: wrap; gap: 8px;
     }
-    .hero-desc {
-      font-size: 15px; line-height: 1.75; color: var(--text-2); margin-bottom: 24px;
+    .kw-chip {
+      padding: 4px 10px; border-radius: 8px;
+      background: var(--surface); border: 1.8px solid var(--ink);
+      font-size: 12.5px; font-weight: 800; color: var(--text);
+      box-shadow: 2px 2px 0 var(--ink);
     }
-    .hero-desc strong { color: var(--text); background: var(--yellow-soft); padding: 0 5px; border-radius: 5px; }
 
-    /* 主下载卡（3D 视差 + 磁吸主按钮） */
-    .dl-panel {
-      padding: 22px;
-      border-radius: 22px;
-      background: var(--surface);
-      border: var(--bd);
-      box-shadow: 7px 7px 0 var(--cyan);
-      transition: transform 220ms ease;
-      transform-style: preserve-3d;
+    /* 磁吸流光主下载区 */
+    .dl-wrap {
+      display: flex; flex-direction: column; gap: 12px;
+      max-width: 470px;
     }
-    .dl-btn-wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
-    .btn-download-main {
-      position: relative;
-      display: inline-flex; align-items: center; justify-content: center; gap: 11px;
-      flex: 1; min-width: 260px; padding: 15px 24px;
-      border-radius: 16px;
-      background: linear-gradient(110deg, #FFD60A 0%, #FFB703 55%, #FF3E8A 100%);
-      color: #1A1A1E; font-size: 16.5px; font-weight: 900;
-      text-decoration: none; border: 3px solid #1E1E22;
-      box-shadow: 5px 5px 0 #1E1E22;
-      overflow: hidden;
-      transition: transform 180ms var(--spring), box-shadow 180ms ease;
-      cursor: pointer;
+    .magnetic-box { display: inline-flex; width: 100%; }
+    .btn-dl {
+      position: relative; width: 100%;
+      display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+      padding: 17px 26px; border-radius: 18px;
+      background: linear-gradient(108deg, #FFD60A 0%, #FFB703 48%, #FF3E8A 100%);
+      color: #18181C; font-size: 17.5px; font-weight: 900; text-decoration: none;
+      border: 3px solid #1E1E22; box-shadow: 6px 6px 0 #1E1E22;
+      overflow: hidden; cursor: pointer;
+      transition: transform 200ms var(--spring), box-shadow 180ms ease;
     }
-    .btn-download-main::after {
-      content: "";
-      position: absolute; top: -50%; left: -75%; width: 45%; height: 200%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent);
-      transform: skewX(-24deg);
-      animation: sheenSweep 3.4s ease-in-out infinite;
+    .btn-dl::after {
+      content: ""; position: absolute; top: -40%; left: -70%; width: 42%; height: 180%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+      transform: skewX(-24deg); animation: sheen 3.2s ease-in-out infinite;
     }
-    @keyframes sheenSweep { 0%, 60% { left: -75%; } 100% { left: 140%; } }
-    .btn-download-main:hover { transform: translate(-2px, -3px); box-shadow: 7px 8px 0 #1E1E22; }
-    .btn-download-main:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #1E1E22; }
-    .btn-download-main.is-disabled { opacity: 0.65; pointer-events: none; }
+    @keyframes sheen { 0%,58%{left:-70%} 100%{left:140%} }
+    .btn-dl:hover { box-shadow: 8px 9px 0 #1E1E22; }
+    .btn-dl:active { transform: translate(3px,3px) !important; box-shadow: 2px 2px 0 #1E1E22; }
+    .btn-dl.is-disabled { opacity: 0.65; pointer-events: none; }
 
-    .dl-specs {
-      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;
+    .dl-foot {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px;
+      font-size: 12px; font-weight: 800; color: var(--text-2);
     }
-    .spec-chip {
-      padding: 4px 10px; border-radius: 9px;
+    .dl-foot strong { color: var(--text); }
+    .sha-mini {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 3px 9px; border-radius: 8px;
       background: var(--bg-subtle); border: 1.5px solid var(--ink);
-      font-size: 11.5px; font-weight: 800; color: var(--text);
+      font-size: 11px; font-weight: 800; color: var(--text); cursor: pointer;
     }
-    .spec-chip.is-green { background: var(--green-soft); color: #0B5D3A; }
-    html[data-theme="dark"] .spec-chip.is-green { color: #86EFAC; }
-    .sha-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 8px 10px; border-radius: 10px;
-      background: var(--bg-subtle); border: 1.5px dashed rgba(30,30,34,0.28);
-      font-family: Consolas, monospace; font-size: 11px; color: var(--text-2);
-    }
-    .sha-val { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .mini-pill-btn {
-      flex-shrink: 0; padding: 3px 10px; border-radius: 8px;
-      border: 1.5px solid #1E1E22; background: var(--yellow); color: #1E1E22;
-      font-size: 11px; font-weight: 900; cursor: pointer;
-    }
-    .mini-pill-btn:hover { background: var(--cyan); }
+    .sha-mini:hover { background: var(--cyan); color: #101820; }
 
-    /* 右侧交互式演播厅「打板开拍 + 综艺花字 + 批量算力」体验卡 */
-    .studio-demo {
-      border-radius: 22px;
-      background: var(--surface);
-      border: var(--bd);
-      box-shadow: 7px 7px 0 var(--pink);
-      overflow: hidden;
-      transform-style: preserve-3d;
+    /* 右侧：全动态演播厅实时引擎舞台（用动画展示全部核心能力！） */
+    .stage-card {
+      border-radius: 24px; background: var(--surface);
+      border: var(--bd); box-shadow: 8px 8px 0 var(--cyan);
+      overflow: hidden; transform-style: preserve-3d;
+      transition: transform 220ms var(--ease-out);
     }
-    .clapper-top {
-      height: 30px;
-      background: repeating-linear-gradient(-45deg, #1E1E22 0 16px, #FFD60A 16px 32px);
+    .clap-strip {
+      height: 28px;
+      background: repeating-linear-gradient(-45deg, #1E1E22 0 15px, var(--yellow) 15px 30px);
       border-bottom: 2.5px solid #1E1E22;
-      display: flex; align-items: center; justify-content: flex-end; padding: 0 10px;
-      transform-origin: left bottom;
-      transition: transform 240ms var(--spring);
+      transform-origin: left bottom; transition: transform 240ms var(--spring);
     }
-    .clapper-top.is-clap { transform: rotate(-14deg); }
-    .demo-head {
-      padding: 12px 16px; display: flex; align-items: center; justify-content: space-between;
-      border-bottom: 2px dashed rgba(30,30,34,0.16); background: var(--surface-tint);
+    .clap-strip.is-clap { transform: rotate(-13deg); }
+
+    .stage-head {
+      padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;
+      background: var(--surface-tint); border-bottom: 2px solid #1E1E22;
     }
-    .demo-head strong { font-size: 13.5px; font-weight: 900; }
-    .clap-btn {
-      padding: 5px 12px; border-radius: 10px; border: 2px solid #1E1E22;
-      background: var(--pink); color: #fff; font-size: 12px; font-weight: 900;
+    .stage-dots { display: inline-flex; gap: 6px; align-items: center; }
+    .s-dot { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid #1E1E22; }
+    .s-dot.d1{background:var(--pink)}.s-dot.d2{background:var(--yellow)}.s-dot.d3{background:var(--green)}
+    .clap-go {
+      padding: 4px 12px; border-radius: 9px; border: 2px solid #1E1E22;
+      background: var(--pink); color: #fff; font-size: 11.5px; font-weight: 900;
       box-shadow: 2.5px 2.5px 0 #1E1E22; cursor: pointer;
       transition: transform 160ms var(--spring);
     }
-    .clap-btn:hover { transform: translate(-1px,-1px); background: #FF257A; }
-    .clap-btn:active { transform: translate(1px,1px); box-shadow: none; }
+    .clap-go:hover { transform: translate(-1px,-1px); }
+    .clap-go:active { transform: translate(1px,1px); box-shadow: none; }
 
-    .demo-stage {
-      padding: 16px;
-      background: #171822;
-      color: #fff;
-      position: relative;
-      min-height: 215px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    .stage-screen {
+      position: relative; padding: 16px; background: #141520; color: #fff;
+      display: flex; flex-direction: column; gap: 14px; min-height: 280px;
+      overflow: hidden;
     }
-    .demo-corner-row { display: flex; justify-content: space-between; align-items: flex-start; }
-    .demo-ly {
-      padding: 3px 9px; border-radius: 8px;
-      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28);
-      font-size: 11px; font-weight: 900; letter-spacing: 0.04em;
+    /* 扫描光线动画 */
+    .stage-screen::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(180deg, transparent 0%, rgba(34,199,232,0.08) 50%, transparent 100%);
+      height: 60%; animation: scanBeam 4.5s ease-in-out infinite;
     }
-    .demo-fps-pill {
-      padding: 3px 9px; border-radius: 99px; background: var(--green); color: #0B2518;
-      font-size: 10.5px; font-weight: 900;
-    }
-    .demo-folders-mini {
-      display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
-    }
-    .df-chip {
-      padding: 5px 4px; border-radius: 8px; text-align: center;
-      background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.18);
-      font-size: 10px; font-weight: 800; color: #E2E8F0;
-      transition: transform 200ms var(--spring), background 200ms;
-    }
-    .df-chip.is-lit { background: var(--cyan); color: #101820; border-color: #fff; transform: scale(1.06); }
-    .demo-huazi-preview {
-      text-align: center; padding: 10px 8px;
-      font-size: 24px; font-weight: 900; letter-spacing: 0.04em;
-      transition: transform 240ms var(--spring);
-    }
-    .demo-huazi-preview.style-0 { color: #FFD60A; -webkit-text-stroke: 4px #1E1E22; paint-order: stroke fill; filter: drop-shadow(0 3px 0 #FF6B00); }
-    .demo-huazi-preview.style-1 { color: #FFFFFF; -webkit-text-stroke: 4px #0A6EBD; paint-order: stroke fill; filter: drop-shadow(0 0 12px #22C7E8); }
-    .demo-huazi-preview.style-2 { color: #FFF5D6; -webkit-text-stroke: 4px #D90429; paint-order: stroke fill; filter: drop-shadow(0 3px 0 #1E1E22); }
-    .demo-huazi-preview.style-3 { color: #FFE1EE; -webkit-text-stroke: 4px #FF3E8A; paint-order: stroke fill; filter: drop-shadow(0 3px 0 #1E1E22); }
-    .demo-disclaimer { text-align: center; font-size: 10px; color: rgba(255,255,255,0.68); }
+    @keyframes scanBeam { 0%{transform:translateY(-100%)} 100%{transform:translateY(220%)} }
 
-    /* 交互式批量条数实时计算器 */
-    .demo-calc {
-      padding: 14px 16px; background: var(--surface-tint);
-      border-top: 2px solid #1E1E22;
-      display: flex; flex-direction: column; gap: 10px;
+    .screen-top { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 2; }
+    .ly-badge {
+      padding: 3px 9px; border-radius: 7px; background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.28); font-size: 11px; font-weight: 900;
+      animation: lyBlink 4s ease-in-out infinite;
     }
-    .calc-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .calc-label { font-size: 11.5px; font-weight: 900; color: var(--text-2); margin-right: 4px; }
-    .calc-pill {
-      padding: 4px 11px; border-radius: 9px; border: 2px solid #1E1E22;
-      background: var(--surface); color: var(--text); font-size: 11.5px; font-weight: 900; cursor: pointer;
-    }
-    .calc-pill.is-active { background: var(--yellow); color: #1E1E22; box-shadow: 2px 2px 0 var(--pink); }
-    .calc-stats {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-    }
-    .calc-stat {
-      padding: 7px 8px; border-radius: 10px; background: var(--surface);
-      border: 1.5px solid var(--ink); text-align: center;
-    }
-    .calc-stat strong { display: block; font-size: 15px; font-weight: 900; color: var(--pink); }
-    .calc-stat span { font-size: 10.5px; font-weight: 700; color: var(--text-2); }
+    @keyframes lyBlink { 0%,65%{opacity:1} 80%,95%{opacity:0.25} 100%{opacity:1} }
+    .fps-badge { padding: 3px 9px; border-radius: 99px; background: var(--green); color: #082417; font-size: 10.5px; font-weight: 900; }
 
-    /* 综艺贴纸章节标题 */
-    .sec-head {
-      display: flex; align-items: center; justify-content: center; gap: 12px;
-      margin: 58px 0 26px;
+    /* 10 组文件夹流水线动画 */
+    .folder-rail {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; position: relative; z-index: 2;
     }
-    .sec-tag {
-      padding: 6px 18px; border-radius: 13px;
-      background: var(--yellow); color: #1E1E22;
-      border: 2.5px solid #1E1E22; box-shadow: 4px 4px 0 var(--cyan);
-      font-size: 20px; font-weight: 900; transform: rotate(-1deg);
+    .f-node {
+      padding: 6px 4px; border-radius: 8px; text-align: center;
+      background: rgba(255,255,255,0.07); border: 1.5px solid rgba(255,255,255,0.16);
+      font-size: 10px; font-weight: 800; color: #CBD5E1;
+      transition: transform 240ms var(--spring), background 200ms, color 200ms;
     }
-    .sec-tag.is-pink { background: var(--pink); color: #fff; box-shadow: 4px 4px 0 var(--yellow); transform: rotate(1deg); }
+    .f-node.is-on {
+      background: var(--cyan); color: #0B141A; border-color: #fff;
+      transform: translateY(-3px) scale(1.06);
+      box-shadow: 0 4px 12px rgba(34,199,232,0.5);
+    }
 
-    /* 特性 6 宫格（带入场弹簧动效 + 彩边硬投影） */
-    .feat-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 18px;
+    /* 居中动态花字 */
+    .huazi-stage {
+      position: relative; z-index: 2; text-align: center; padding: 8px 4px;
+      font-size: clamp(20px, 2.3vw, 26px); font-weight: 900; letter-spacing: 0.04em;
+      transition: transform 260ms var(--spring);
     }
-    .feat-card {
-      padding: 20px; border-radius: 18px;
+    .huazi-stage.s0 { color: #FFD60A; -webkit-text-stroke: 4px #1E1E22; paint-order: stroke fill; filter: drop-shadow(0 3px 0 #FF6B00); }
+    .huazi-stage.s1 { color: #FFFFFF; -webkit-text-stroke: 4px #0A6EBD; paint-order: stroke fill; filter: drop-shadow(0 0 14px #22C7E8); }
+    .huazi-stage.s2 { color: #FFF5D6; -webkit-text-stroke: 4px #D90429; paint-order: stroke fill; filter: drop-shadow(0 3px 0 #1E1E22); }
+    .huazi-stage.s3 { color: #FFE1EE; -webkit-text-stroke: 4px #FF3E8A; paint-order: stroke fill; filter: drop-shadow(0 3px 0 #1E1E22); }
+
+    /* 底部流动时间轴 + 实时音频声波柱 */
+    .timeline-live {
+      position: relative; z-index: 2;
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 10px; border-radius: 11px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14);
+    }
+    .eq-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 22px; flex-shrink: 0; }
+    .eq-bars i {
+      display: block; width: 3.5px; border-radius: 3px; background: var(--yellow);
+      animation: eqDance 0.9s ease-in-out infinite alternate;
+    }
+    .eq-bars i:nth-child(2){background:var(--pink);animation-delay:-0.2s;animation-duration:0.7s}
+    .eq-bars i:nth-child(3){background:var(--cyan);animation-delay:-0.5s;animation-duration:1.05s}
+    .eq-bars i:nth-child(4){background:var(--green);animation-delay:-0.3s;animation-duration:0.8s}
+    .eq-bars i:nth-child(5){background:var(--yellow);animation-delay:-0.6s;animation-duration:0.65s}
+    @keyframes eqDance { 0%{height:5px} 100%{height:22px} }
+
+    .tl-track { flex: 1; height: 10px; border-radius: 99px; background: rgba(255,255,255,0.12); overflow: hidden; position: relative; }
+    .tl-fill {
+      height: 100%; width: 36%; border-radius: 99px;
+      background: linear-gradient(90deg, var(--yellow), var(--pink), var(--cyan));
+      animation: tlRun 4.2s ease-in-out infinite;
+    }
+    @keyframes tlRun { 0%{width:12%} 55%{width:88%} 100%{width:12%} }
+    .tl-group-tag { font-size: 10.5px; font-weight: 900; color: var(--yellow); white-space: nowrap; }
+
+    /* 大厂级滚动数字灯牌条 */
+    .metrics-bar {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+      margin-bottom: 52px;
+    }
+    @media (max-width: 720px) { .metrics-bar { grid-template-columns: repeat(2, 1fr); } }
+    .metric-card {
+      padding: 18px 14px; border-radius: 18px; text-align: center;
       background: var(--surface); border: var(--bd); box-shadow: var(--sh);
       transition: transform 240ms var(--spring), box-shadow 200ms ease;
-      opacity: 0; transform: translateY(22px);
     }
-    .feat-card.is-visible { opacity: 1; transform: translateY(0); }
-    .feat-card:hover { transform: translate(-3px, -4px); box-shadow: 8px 8px 0 var(--yellow); }
-    .feat-card:nth-child(2n):hover { box-shadow: 8px 8px 0 var(--pink); }
-    .feat-card:nth-child(3n):hover { box-shadow: 8px 8px 0 var(--cyan); }
-    .feat-badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 4px 10px; border-radius: 9px;
-      border: 2px solid #1E1E22; background: var(--yellow-soft); color: #1E1E22;
-      font-size: 12px; font-weight: 900; margin-bottom: 12px;
+    .metric-card:hover { transform: translateY(-5px) rotate(-0.8deg); box-shadow: 7px 7px 0 var(--yellow); }
+    .metric-card:nth-child(2n):hover { transform: translateY(-5px) rotate(0.8deg); box-shadow: 7px 7px 0 var(--pink); }
+    .metric-num {
+      font-size: clamp(28px, 3.2vw, 38px); font-weight: 900; line-height: 1.1;
+      color: var(--pink); font-variant-numeric: tabular-nums;
     }
-    .feat-card:nth-child(2n) .feat-badge { background: var(--pink-soft); color: #9D174D; }
-    .feat-card:nth-child(3n) .feat-badge { background: var(--cyan-soft); color: #0E5869; }
-    .feat-card h3 { font-size: 16.5px; font-weight: 900; margin-bottom: 8px; }
-    .feat-card p { font-size: 13px; color: var(--text-2); line-height: 1.7; }
+    .metric-card:nth-child(1) .metric-num { color: var(--cyan); }
+    .metric-card:nth-child(3) .metric-num { color: #F59E0B; }
+    .metric-card:nth-child(4) .metric-num { color: var(--green); }
+    .metric-lbl { font-size: 12.5px; font-weight: 900; color: var(--text-2); margin-top: 5px; }
 
-    /* 更新日志与安装三步卡片 */
-    .log-grid {
-      display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 18px;
+    /* 大厂风 Bento 动态卡片矩阵（每张卡极简文案 + 专属活体动画） */
+    .bento-grid {
+      display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px;
+      margin-bottom: 48px;
     }
-    @media (max-width: 820px) { .log-grid { grid-template-columns: 1fr; } }
-    .box-card {
-      padding: 22px; border-radius: 20px;
+    .bento {
+      grid-column: span 4;
+      padding: 20px; border-radius: 20px;
+      background: var(--surface); border: var(--bd); box-shadow: var(--sh);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      opacity: 0; transform: translateY(26px);
+      transition: opacity 480ms var(--ease-out), transform 480ms var(--spring), box-shadow 200ms ease;
+      overflow: hidden; position: relative;
+    }
+    .bento.is-wide { grid-column: span 6; }
+    .bento.is-in { opacity: 1; transform: translateY(0); }
+    .bento:hover { transform: translateY(-5px); box-shadow: 8px 8px 0 var(--cyan); }
+    .bento:nth-child(2n):hover { box-shadow: 8px 8px 0 var(--pink); }
+    @media (max-width: 860px) { .bento, .bento.is-wide { grid-column: span 12; } }
+
+    .bento-title { font-size: 17px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+    .bento-sub { font-size: 12.5px; font-weight: 700; color: var(--text-2); margin-top: 4px; }
+
+    /* Bento 专属微型动画组件 */
+    .anim-box {
+      height: 76px; border-radius: 13px; padding: 10px 12px;
+      background: var(--bg-subtle); border: 1.5px solid var(--ink);
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      overflow: hidden; position: relative;
+    }
+    /* 1. 文件夹队列波浪动画 */
+    .mini-folders { display: flex; gap: 6px; }
+    .mini-f {
+      padding: 6px 9px; border-radius: 8px; background: var(--surface);
+      border: 2px solid #1E1E22; font-size: 11px; font-weight: 900;
+      animation: folderWave 2.4s ease-in-out infinite;
+    }
+    .mini-f:nth-child(2){animation-delay:.2s;background:var(--yellow-soft)}
+    .mini-f:nth-child(3){animation-delay:.4s;background:var(--cyan-soft)}
+    .mini-f:nth-child(4){animation-delay:.6s;background:var(--pink-soft)}
+    @keyframes folderWave { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+
+    /* 2. 5条一换轮盘动画 */
+    .rot-pills { display: flex; gap: 8px; }
+    .rot-p {
+      padding: 6px 12px; border-radius: 99px; border: 2px solid #1E1E22;
+      font-size: 11.5px; font-weight: 900;
+      animation: pillPulse 2.8s ease-in-out infinite;
+    }
+    .rot-p.p1{background:var(--yellow);color:#1E1E22}
+    .rot-p.p2{background:var(--cyan);color:#0B1A22;animation-delay:.7s}
+    .rot-p.p3{background:var(--pink);color:#fff;animation-delay:1.4s}
+    .rot-p.p4{background:var(--green);color:#062315;animation-delay:2.1s}
+    @keyframes pillPulse { 0%,70%,100%{transform:scale(1);opacity:.72} 25%{transform:scale(1.14);opacity:1} }
+
+    /* 3. 合规扫描雷达动画 */
+    .radar-ring {
+      width: 48px; height: 48px; border-radius: 50%;
+      border: 2.5px solid var(--green); position: relative;
+      display: flex; align-items: center; justify-content: center; font-size: 18px;
+    }
+    .radar-ring::after {
+      content: ""; position: absolute; inset: -6px; border-radius: 50%;
+      border: 2px solid var(--green); animation: radarPing 1.8s ease-out infinite;
+    }
+    @keyframes radarPing { 0%{transform:scale(.85);opacity:.9} 100%{transform:scale(1.45);opacity:0} }
+    .guard-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .g-tag { padding: 3px 7px; border-radius: 6px; font-size: 10.5px; font-weight: 900; background: var(--pink-soft); color: var(--pink); border: 1.5px solid var(--pink); text-decoration: line-through; }
+
+    /* 4. 显卡极速条动画 */
+    .speed-lane { width: 100%; display: flex; flex-direction: column; gap: 7px; }
+    .speed-bar { height: 12px; border-radius: 99px; background: rgba(30,30,34,0.12); overflow: hidden; }
+    .speed-bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--cyan), var(--green)); animation: speedZip 2.2s var(--ease-out) infinite; }
+    .speed-bar.b2 i { background: linear-gradient(90deg, var(--yellow), var(--pink)); animation-delay: 0.4s; }
+    @keyframes speedZip { 0%{width:14%} 65%{width:96%} 100%{width:14%} }
+
+    /* 5. 云端热更新动画 */
+    .cloud-sync { display: inline-flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 900; }
+    .sync-arrow {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--yellow); border: 2px solid #1E1E22;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 16px;
+      animation: spinBounce 2.6s ease-in-out infinite;
+    }
+    @keyframes spinBounce { 0%,100%{transform:rotate(0) scale(1)} 50%{transform:rotate(180deg) scale(1.1)} }
+
+    /* 精简版本日志条 */
+    .release-bar {
+      padding: 18px 22px; border-radius: 20px;
       background: var(--surface); border: var(--bd); box-shadow: var(--sh);
     }
-    .box-head {
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
-      padding-bottom: 12px; margin-bottom: 14px; border-bottom: 2px dashed rgba(30,30,34,0.18);
+    .rel-head {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      margin-bottom: 10px;
     }
-    .box-head strong { font-size: 16px; font-weight: 900; }
-    .notes-body { font-size: 13.5px; line-height: 1.85; color: var(--text-2); white-space: pre-wrap; }
-    .step-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-    .step-list li {
-      display: flex; gap: 10px; align-items: flex-start;
-      padding: 10px 12px; border-radius: 12px; background: var(--bg-subtle); border: 1.5px solid var(--ink);
-      font-size: 12.5px; font-weight: 700; line-height: 1.55;
-    }
-    .step-num {
-      flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%;
-      background: var(--yellow); color: #1E1E22; border: 2px solid #1E1E22;
-      font-size: 11px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center;
-    }
+    .rel-head strong { font-size: 15px; font-weight: 900; }
+    .rel-notes { font-size: 13px; line-height: 1.75; color: var(--text-2); white-space: pre-wrap; }
 
-    footer {
-      margin-top: 56px; text-align: center; font-size: 12.5px; font-weight: 700; color: var(--text-3);
-    }
+    footer { margin-top: 44px; text-align: center; font-size: 12px; font-weight: 800; color: var(--text-3); }
     .toast {
       position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
-      padding: 10px 18px; border-radius: 13px; background: #1E1E22; color: #FFD60A;
-      border: 2.5px solid #FFD60A; box-shadow: 4px 4px 0 var(--pink);
+      padding: 9px 18px; border-radius: 13px; background: #1E1E22; color: var(--yellow);
+      border: 2.5px solid var(--yellow); box-shadow: 4px 4px 0 var(--pink);
       font-size: 13px; font-weight: 900; opacity: 0; pointer-events: none; z-index: 9998;
       transition: opacity 180ms, transform 240ms var(--spring);
     }
@@ -522,17 +523,22 @@
   </style>
 </head>
 <body>
-  <!-- 顶部综艺演播厅滚动灯带 -->
-  <div class="marquee-bar" aria-hidden="true">
+  <div class="scroll-progress" id="scroll-progress"></div>
+  <canvas id="bg-canvas"></canvas>
+  <div class="glow-orb o1"></div>
+  <div class="glow-orb o2"></div>
+  <div class="glow-orb o3"></div>
+
+  <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
-      <span class="marquee-item"><span class="marquee-dot"></span>ON AIR · 小李的奇思妙想-巧思工坊 Windows x64 全量完整版</span>
-      <span class="marquee-item"><span class="marquee-dot"></span>内置 FFmpeg 9.1 · 无需 Python 双击即用</span>
-      <span class="marquee-item"><span class="marquee-dot"></span>左侧 ≤10 组文件夹排阵 · 20 条 60fps 显卡批剪 · 5 条一换花字与配乐</span>
-      <span class="marquee-item"><span class="marquee-dot"></span>软件内一键在线热更新 · 永久保留配置与成片</span>
-      <span class="marquee-item"><span class="marquee-dot"></span>ON AIR · 小李的奇思妙想-巧思工坊 Windows x64 全量完整版</span>
-      <span class="marquee-item"><span class="marquee-dot"></span>内置 FFmpeg 9.1 · 无需 Python 双击即用</span>
-      <span class="marquee-item"><span class="marquee-dot"></span>左侧 ≤10 组文件夹排阵 · 20 条 60fps 显卡批剪 · 5 条一换花字与配乐</span>
-      <span class="marquee-item"><span class="marquee-dot"></span>软件内一键在线热更新 · 永久保留配置与成片</span>
+      <span class="mq-i"><span class="mq-dot"></span>ON AIR · 小李的奇思妙想-巧思工坊</span>
+      <span class="mq-i"><span class="mq-dot"></span>Windows x64 全量免装</span>
+      <span class="mq-i"><span class="mq-dot"></span>内置 FFmpeg 9.1 · 60fps 硬编</span>
+      <span class="mq-i"><span class="mq-dot"></span>5 条一换花字与配乐 · 在线一键热更新</span>
+      <span class="mq-i"><span class="mq-dot"></span>ON AIR · 小李的奇思妙想-巧思工坊</span>
+      <span class="mq-i"><span class="mq-dot"></span>Windows x64 全量免装</span>
+      <span class="mq-i"><span class="mq-dot"></span>内置 FFmpeg 9.1 · 60fps 硬编</span>
+      <span class="mq-i"><span class="mq-dot"></span>5 条一换花字与配乐 · 在线一键热更新</span>
     </div>
   </div>
 
@@ -540,27 +546,24 @@
   <div id="toast" class="toast"></div>
 
   <div class="wrap">
-    <!-- 吸顶演播厅导航栏 -->
     <header class="topbar">
       <div class="brand-zone">
-        <button id="site-sign" class="signboard" type="button" title="敲 5 下试试会发生什么？">
-          <span class="sign-rivet r-tl"></span><span class="sign-rivet r-tr"></span>
-          <span class="sign-rivet r-bl"></span><span class="sign-rivet r-br"></span>
+        <button id="site-sign" class="signboard" type="button" title="敲 5 下有惊喜 ⚡">
+          <span class="rivet r-tl"></span><span class="rivet r-tr"></span>
+          <span class="rivet r-bl"></span><span class="rivet r-br"></span>
           <svg class="sign-cracks" viewBox="0 0 240 44" preserveAspectRatio="none">
-            <path class="crack-path c1" d="M26 2 L36 14 L30 24 L42 33"/>
-            <path class="crack-path c2" d="M210 3 L196 15 L204 26 L188 38"/>
-            <path class="crack-path c3" d="M116 1 L122 13 L112 22 L126 32 L119 43"/>
-            <path class="crack-path c4" d="M62 42 L78 28 L94 31 L112 22 M152 2 L144 17 L166 24 L182 19"/>
+            <path class="crack c1" d="M26 2 L36 14 L30 24 L42 33"/>
+            <path class="crack c2" d="M210 3 L196 15 L204 26 L188 38"/>
+            <path class="crack c3" d="M116 1 L122 13 L112 22 L126 32 L119 43"/>
+            <path class="crack c4" d="M62 42 L78 28 L94 31 L112 22 M152 2 L144 17 L166 24 L182 19"/>
           </svg>
-          <span class="brand-text">
-            <span class="hz-a">小李的奇思妙想</span><span class="hz-d">-</span><span class="hz-b">巧思工坊</span>
-          </span>
-          <span id="site-crack-pill" class="crack-pill" hidden>1/5</span>
+          <span class="brand-title"><span class="hz-a">小李的奇思妙想</span><span class="hz-d">-</span><span class="hz-b">巧思工坊</span></span>
+          <span id="site-crack" class="crack-tag" hidden>1/5</span>
         </button>
 
         <div id="site-pika" class="pika-box" hidden>
-          <button id="site-pika-btn" class="pika-btn" type="button" title="点皮卡丘释放十万伏特⚡">
-            <svg viewBox="0 0 120 112" width="38" height="36" aria-label="卡通皮卡丘">
+          <button id="site-pika-btn" class="pika-btn" type="button">
+            <svg viewBox="0 0 120 112" width="38" height="36" aria-label="皮卡丘">
               <path d="M88 78 L104 64 L96 61 L112 42 L95 49 L101 55 L84 68 Z" fill="#FFD60A" stroke="#1E1E22" stroke-width="3.2" stroke-linejoin="round"/>
               <path d="M34 38 L16 8 C15 5 19 4 23 7 L46 28 Z" fill="#FFD60A" stroke="#1E1E22" stroke-width="3.5" stroke-linejoin="round"/>
               <path d="M22 18 L16 8 C15 5 19 4 23 7 L31 14 Z" fill="#1E1E22"/>
@@ -574,386 +577,381 @@
               <circle cx="35" cy="65" r="6.8" fill="#FF3B5C" stroke="#1E1E22" stroke-width="2"/>
               <circle cx="81" cy="65" r="6.8" fill="#FF3B5C" stroke="#1E1E22" stroke-width="2"/>
             </svg>
-            <div class="pika-txt">
-              小李的奇思妙想-巧思工坊
-              <small id="site-pika-quote">⚡ 皮卡~皮卡！牌子被你敲碎啦！</small>
-            </div>
+            <div class="pika-txt">小李的奇思妙想-巧思工坊<small id="site-pika-quote">⚡ 皮卡~皮卡！</small></div>
           </button>
-          <button id="site-pika-reset" class="pika-reset" type="button" title="重新挂回牌子">↻</button>
+          <button id="site-pika-reset" class="pika-reset" type="button" title="复原牌子">↻</button>
         </div>
       </div>
 
-      <div class="nav-actions">
-        <span class="onair-tag"><span class="onair-dot"></span><span id="nav-ver">Win x64 · 加载中</span></span>
-        <a class="nav-btn" href="#features">王牌功能</a>
-        <a class="nav-btn" href="#changelog">更新日志</a>
-        <button id="btn-theme" class="theme-btn" type="button" title="切换白日奶油 / 夜间演播厅主题">☀️</button>
+      <div class="nav-r">
+        <span class="ver-pill"><span class="pulse-dot"></span><span id="nav-ver">Win x64</span></span>
+        <button id="btn-theme" class="theme-btn" type="button" title="切换白日 / 暗房主题">☀️</button>
       </div>
     </header>
 
-    <!-- 首屏双栏演播厅大舞台 -->
+    <!-- 首屏：极简冲击标题 + 动态引擎舞台 -->
     <section class="hero">
       <div>
-        <div class="sticker-badge">🎬 综艺感智能拆镜批剪桌面端 · 免安装全量版</div>
-        <h1 class="hero-title">
-          1 条参考视频，<br>
-          <span class="pop-word">秒拆镜头</span> × <span class="pop-word-2">批量裂变</span>
+        <div class="hero-tag">🎬 Win x64 全量免装版</div>
+        <h1 class="hero-h1">
+          一镜拆解<br>
+          <span class="w1">百变</span><span class="w2">批剪</span>
         </h1>
-        <p class="hero-desc">
-          左侧 <strong>≤10 个素材文件夹</strong> 整齐排阵，默认 <strong>20 条 · 60fps · 1080×1920</strong> 显卡极速渲染；每 5 条自动轮换 4 套高对比综艺花字与剪映缓存配乐，内置合规防查重与<strong>软件内一键在线升级</strong>！
-        </p>
+        <div class="hero-sub">
+          <span class="kw-chip">📁 ≤10 文件夹排阵</span>
+          <span class="kw-chip">⚡ 60fps 显卡硬编</span>
+          <span class="kw-chip">🎨 5 条一换花字配乐</span>
+          <span class="kw-chip">🔄 在线热更新</span>
+        </div>
 
-        <div class="dl-panel" id="tilt-dl-card">
-          <div class="dl-btn-wrap">
-            <a id="btn-download" class="btn-download-main is-disabled" href="#" download>
+        <div class="dl-wrap">
+          <div class="magnetic-box" id="mag-box">
+            <a id="btn-download" class="btn-dl is-disabled" href="#" download>
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span id="dl-btn-label">正在获取 Windows x64 最新版本…</span>
+              <span id="dl-label">获取 Windows x64 完整版…</span>
             </a>
           </div>
-          <div class="dl-specs">
-            <span class="spec-chip is-green">✓ Windows 10/11 64位</span>
-            <span class="spec-chip">当前版本：<strong id="meta-ver">--</strong></span>
-            <span class="spec-chip">全量体积：<strong id="meta-size">--</strong></span>
-            <span class="spec-chip">内置 FFmpeg 9.1</span>
-            <span class="spec-chip">发布：<strong id="meta-date">--</strong></span>
-          </div>
-          <div class="sha-row" id="sha-row" hidden>
-            <span class="sha-val" id="meta-sha">SHA256: --</span>
-            <button id="btn-copy-sha" class="mini-pill-btn" type="button">复制校验码</button>
+          <div class="dl-foot">
+            <span>版本 <strong id="meta-ver">--</strong></span>
+            <span>体积 <strong id="meta-size">--</strong></span>
+            <span>Win 10/11 · 内置 FFmpeg</span>
+            <button id="btn-sha" class="sha-mini" type="button" hidden>SHA256 复制</button>
           </div>
         </div>
       </div>
 
-      <!-- 右侧：真实可交互「打板演播厅体验卡」 -->
-      <div class="studio-demo" id="tilt-demo-card">
-        <div class="clapper-top" id="clapper-top"></div>
-        <div class="demo-head">
-          <strong>📺 交互式演播厅预览 · 点打板换花字！</strong>
-          <button id="btn-clap" class="clap-btn" type="button">🎬 咔嚓打板</button>
+      <!-- 动态演播厅引擎实时舞台 -->
+      <div class="stage-card" id="stage-card">
+        <div class="clap-strip" id="clap-strip"></div>
+        <div class="stage-head">
+          <span class="stage-dots"><i class="s-dot d1"></i><i class="s-dot d2"></i><i class="s-dot d3"></i></span>
+          <button id="btn-clap" class="clap-go" type="button">🎬 咔嚓打板</button>
         </div>
-        <div class="demo-stage">
-          <div class="demo-corner-row">
-            <span class="demo-ly" id="demo-ly-tag">LY · 12.14（前3s）</span>
-            <span class="demo-fps-pill">1080×1920 · 60fps · NVENC</span>
+        <div class="stage-screen">
+          <div class="screen-top">
+            <span class="ly-badge" id="ly-badge">LY · 12.14</span>
+            <span class="fps-badge">1080×1920 · 60fps</span>
           </div>
-          <div class="demo-folders-mini" id="demo-folders">
-            <div class="df-chip is-lit">📁 段01</div>
-            <div class="df-chip">📁 段02</div>
-            <div class="df-chip">📁 段03</div>
-            <div class="df-chip">📁 段04</div>
-            <div class="df-chip">📁 段05</div>
-            <div class="df-chip">📁 段06</div>
-            <div class="df-chip">📁 段07</div>
-            <div class="df-chip">📁 段08</div>
-            <div class="df-chip">📁 段09</div>
-            <div class="df-chip">📁 尾镜</div>
+          <div class="folder-rail" id="folder-rail">
+            <div class="f-node is-on">📁 01</div><div class="f-node">📁 02</div><div class="f-node">📁 03</div><div class="f-node">📁 04</div><div class="f-node">📁 05</div>
+            <div class="f-node">📁 06</div><div class="f-node">📁 07</div><div class="f-node">📁 08</div><div class="f-node">📁 09</div><div class="f-node">📁 尾镜</div>
           </div>
-          <div id="demo-huazi" class="demo-huazi-preview style-0">节奏卡准 · 一条就够炸场！</div>
-          <div class="demo-disclaimer">“非官方拆机维修后将无法享受官方维修服务”</div>
-        </div>
-        <div class="demo-calc">
-          <div class="calc-pills">
-            <span class="calc-label">试算批量：</span>
-            <button class="calc-pill" data-n="10" type="button">10 条</button>
-            <button class="calc-pill is-active" data-n="20" type="button">20 条（默认）</button>
-            <button class="calc-pill" data-n="40" type="button">40 条</button>
-            <button class="calc-pill" data-n="50" type="button">50 条</button>
-          </div>
-          <div class="calc-stats">
-            <div class="calc-stat"><strong id="calc-groups">4 组</strong><span>每 5 条轮换花字+BGM</span></div>
-            <div class="calc-stat"><strong id="calc-dedup">0 重复</strong><span>整轮相邻零撞片</span></div>
-            <div class="calc-stat"><strong id="calc-spec">60fps</strong><span>1080×1920 显卡硬编</span></div>
+          <div id="huazi-live" class="huazi-stage s0">节奏卡准 · 一条炸场！</div>
+          <div class="timeline-live">
+            <span class="eq-bars"><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="tl-track"><span class="tl-fill"></span></span>
+            <span class="tl-group-tag" id="tl-group">G1 · 5条一换</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 王牌功能 6 宫格 -->
-    <div class="sec-head" id="features"><h2 class="sec-tag">🌟 为什么用小李的奇思妙想-巧思工坊？</h2></div>
-    <section class="feat-grid">
-      <article class="feat-card">
-        <span class="feat-badge">📁 极简排阵</span>
-        <h3>左侧 ≤10 组纯文件夹排列</h3>
-        <p>硬上限 10 个文件夹清晰对应第 01～10 段镜头，点击进入内部查看缩略图、一键返回文件夹列表，支持一键导入尾镜目录。</p>
+    <!-- 滚动数字灯牌 -->
+    <section class="metrics-bar" id="metrics-bar">
+      <div class="metric-card"><div class="metric-num" data-target="10" data-prefix="≤">≤0</div><div class="metric-lbl">左侧文件夹排阵</div></div>
+      <div class="metric-card"><div class="metric-num" data-target="60" data-suffix="fps">0fps</div><div class="metric-lbl">1080×1920 显卡硬编</div></div>
+      <div class="metric-card"><div class="metric-num" data-target="5" data-suffix="条/组">0条/组</div><div class="metric-lbl">花字 + 剪映配乐轮换</div></div>
+      <div class="metric-card"><div class="metric-num" data-target="0" data-suffix=" 撞片">0 撞片</div><div class="metric-lbl">整轮防重微扰动</div></div>
+    </section>
+
+    <!-- Bento 动态功能矩阵（极简文字 + 每卡专属动画） -->
+    <section class="bento-grid">
+      <article class="bento is-wide">
+        <div>
+          <div class="bento-title">📁 ≤10 组文件夹排阵</div>
+          <div class="bento-sub">按段排队 · 点进预览 · 一键尾镜</div>
+        </div>
+        <div class="anim-box">
+          <div class="mini-folders">
+            <span class="mini-f">📁 01</span><span class="mini-f">📁 02</span>
+            <span class="mini-f">📁 03</span><span class="mini-f">📁 尾镜</span>
+          </div>
+        </div>
       </article>
-      <article class="feat-card">
-        <span class="feat-badge">⚡ 满血性能</span>
-        <h3>全量内置 FFmpeg 9.1 显卡加速</h3>
-        <p>完整版自带 FFmpeg 与 FFprobe，无需配置任何运行环境；默认 NVENC p4/cq23/10M 高速均衡 60fps 导出，双击即用。</p>
+
+      <article class="bento is-wide">
+        <div>
+          <div class="bento-title">🎨 5 条一换综艺矩阵</div>
+          <div class="bento-sub">4 套超采样花字 · 剪映缓存音乐自动切</div>
+        </div>
+        <div class="anim-box">
+          <div class="rot-pills">
+            <span class="rot-p p1">G1 金橙</span><span class="rot-p p2">G2 冰蓝</span>
+            <span class="rot-p p3">G3 绯红</span><span class="rot-p p4">G4 奶油</span>
+          </div>
+        </div>
       </article>
-      <article class="feat-card">
-        <span class="feat-badge">🎨 综艺质感</span>
-        <h3>每 5 条自动轮换花字 + 剪映配乐</h3>
-        <p>4 套超采样高对比花字与剪映缓存音乐按组轮换，全项参数界面随时可调：0.28s 叠化、前 3s 角标与底部免责声明一步到位。</p>
+
+      <article class="bento">
+        <div>
+          <div class="bento-title">🛡️ 合规自动过滤</div>
+          <div class="bento-sub">秒筛 AI / 横屏 / 短片</div>
+        </div>
+        <div class="anim-box">
+          <span class="radar-ring">🛡️</span>
+          <div class="guard-tags">
+            <span class="g-tag">AI</span><span class="g-tag">横屏</span><span class="g-tag">&lt;1.5s</span>
+          </div>
+        </div>
       </article>
-      <article class="feat-card">
-        <span class="feat-badge">🛡️ 合规防护</span>
-        <h3>智能屏蔽 AI、横屏与黑名单素材</h3>
-        <p>默认开启合规过滤，自动识别并隔离 AI 生成视频、横屏、小于 1.5s 短片及黑名单问题目录，绝不误混入成品。</p>
+
+      <article class="bento">
+        <div>
+          <div class="bento-title">⚡ 内置 FFmpeg 硬编</div>
+          <div class="bento-sub">免装环境 · 解压双击即跑</div>
+        </div>
+        <div class="anim-box">
+          <div class="speed-lane">
+            <span class="speed-bar"><i></i></span>
+            <span class="speed-bar b2"><i></i></span>
+          </div>
+        </div>
       </article>
-      <article class="feat-card">
-        <span class="feat-badge">🎞️ 双阶精修</span>
-        <h3>直连本机剪映缓存与明文草稿</h3>
-        <p>自动接管剪映专业版字体、配乐、音效、花字与主草稿目录，既可批量直出 MP4，也可导出剪映明文草稿二次精修。</p>
-      </article>
-      <article class="feat-card">
-        <span class="feat-badge">🔄 持续进化</span>
-        <h3>软件内自动检测 & 一键在线升级</h3>
-        <p>作者推送新版后，打开软件自动提示发现新版本；一键下载并校验 SHA256 热覆写重启，个人参数与历史成片零丢失。</p>
+
+      <article class="bento">
+        <div>
+          <div class="bento-title">🔄 一键在线热更新</div>
+          <div class="bento-sub">SHA256 校验 · 配置零丢失</div>
+        </div>
+        <div class="anim-box">
+          <div class="cloud-sync">
+            <span>v1.0</span><span class="sync-arrow">↻</span><span>最新版</span>
+          </div>
+        </div>
       </article>
     </section>
 
-    <!-- 更新日志与极速上手 -->
-    <div class="sec-head" id="changelog"><h2 class="sec-tag is-pink">🚀 最新版本说明 & 3 步上手</h2></div>
-    <section class="log-grid">
-      <div class="box-card">
-        <div class="box-head">
-          <strong id="notes-title">最新版本更新日志</strong>
-          <span class="spec-chip" id="notes-ver">--</span>
-        </div>
-        <div class="notes-body" id="notes-body">正在拉取最新版本的发布说明…</div>
+    <!-- 极简版本更新日志 -->
+    <section class="release-bar">
+      <div class="rel-head">
+        <strong id="notes-title">最新版本说明</strong>
+        <span class="ver-pill" id="notes-ver">--</span>
       </div>
-      <div class="box-card">
-        <div class="box-head">
-          <strong>⚡ 30 秒极速上手</strong>
-        </div>
-        <ol class="step-list">
-          <li><span class="step-num">1</span><span>点击上方按钮下载 <strong>Win x64 完整版 ZIP</strong>（已内置全部运行环境与 FFmpeg）。</span></li>
-          <li><span class="step-num">2</span><span>解压到任意文件夹（如桌面），双击 <strong>「小李的奇思妙想-巧思工坊.exe」</strong> 直接启动。</span></li>
-          <li><span class="step-num">3</span><span>以后作者推送新功能，点软件顶栏版本号即可 <strong>一键在线升级</strong>，无需重新下载整包！</span></li>
-        </ol>
-      </div>
+      <div class="rel-notes" id="notes-body">加载中…</div>
     </section>
 
-    <footer>
-      小李的奇思妙想-巧思工坊 · Windows x64 官方发布页 · 顶部招牌敲 5 下有隐藏皮卡丘彩蛋 ⚡
-    </footer>
+    <footer>小李的奇思妙想-巧思工坊 · 解压双击 .exe 即用 · 顶部牌子敲 5 下有彩蛋 ⚡</footer>
   </div>
 
   <script>
     (function () {
       const $ = (id) => document.getElementById(id);
-      const fxLayer = $("fx-layer");
-      const toastEl = $("toast");
-      let toastTimer = null;
-      let currentSha = "";
+      const fxLayer = $("fx-layer"), toastEl = $("toast");
+      let toastTimer = null, currentSha = "";
 
       function showToast(msg) {
-        toastEl.textContent = msg;
-        toastEl.classList.add("is-show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove("is-show"), 2600);
+        toastEl.textContent = msg; toastEl.classList.add("is-show");
+        clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove("is-show"), 2200);
       }
 
-      // 合成轻脆演播厅音效（零外部音频依赖）
+      // 1. 顶部滚动进度条
+      window.addEventListener("scroll", () => {
+        const h = document.documentElement;
+        const pct = h.scrollHeight > h.clientHeight ? (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100 : 0;
+        $("scroll-progress").style.width = pct.toFixed(1) + "%";
+      }, { passive: true });
+
+      // 2. Canvas 轻量波普漂浮几何视差（丝滑 60fps）
+      const canvas = $("bg-canvas"), ctx = canvas.getContext("2d");
+      let cw = 0, ch = 0, mx = 0, my = 0;
+      const shapes = Array.from({ length: 22 }, (_, i) => ({
+        x: Math.random(), y: Math.random(),
+        vx: (Math.random() - 0.5) * 0.00025, vy: (Math.random() - 0.5) * 0.00025,
+        r: 5 + Math.random() * 11, rot: Math.random() * 6.28, vrot: (Math.random() - 0.5) * 0.014,
+        kind: i % 3, color: ["#FFD60A", "#FF3E8A", "#22C7E8", "#14C37A"][i % 4]
+      }));
+      function resizeCanvas() { cw = canvas.width = window.innerWidth; ch = canvas.height = window.innerHeight; }
+      resizeCanvas(); window.addEventListener("resize", resizeCanvas);
+      window.addEventListener("mousemove", (e) => { mx = (e.clientX / cw - 0.5) * 24; my = (e.clientY / ch - 0.5) * 24; }, { passive: true });
+      function drawBg() {
+        ctx.clearRect(0, 0, cw, ch);
+        const dark = document.documentElement.getAttribute("data-theme") === "dark";
+        ctx.globalAlpha = dark ? 0.2 : 0.24;
+        for (const s of shapes) {
+          s.x = (s.x + s.vx + 1) % 1; s.y = (s.y + s.vy + 1) % 1; s.rot += s.vrot;
+          const px = s.x * cw + mx * (s.r / 12), py = s.y * ch + my * (s.r / 12);
+          ctx.save(); ctx.translate(px, py); ctx.rotate(s.rot);
+          ctx.fillStyle = s.color; ctx.strokeStyle = dark ? "rgba(255,255,255,0.35)" : "#1E1E22"; ctx.lineWidth = 1.6;
+          if (s.kind === 0) { ctx.beginPath(); ctx.arc(0, 0, s.r * 0.55, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
+          else if (s.kind === 1) { ctx.fillRect(-s.r/2, -s.r/2, s.r, s.r); ctx.strokeRect(-s.r/2, -s.r/2, s.r, s.r); }
+          else { ctx.beginPath(); ctx.moveTo(0, -s.r * 0.7); ctx.lineTo(s.r * 0.65, s.r * 0.6); ctx.lineTo(-s.r * 0.65, s.r * 0.6); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+          ctx.restore();
+        }
+        requestAnimationFrame(drawBg);
+      }
+      requestAnimationFrame(drawBg);
+
+      // 3. 合成轻脆音效
       function playTone(kind) {
         try {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          if (!AC) return;
-          const ctx = new AC(), now = ctx.currentTime;
-          const osc = ctx.createOscillator(), g = ctx.createGain();
-          osc.connect(g); g.connect(ctx.destination);
-          if (kind === "clap") {
-            osc.type = "square"; osc.frequency.setValueAtTime(340, now); osc.frequency.exponentialRampToValueAtTime(90, now + 0.08);
-            g.gain.setValueAtTime(0.11, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
-            osc.start(now); osc.stop(now + 0.1);
-          } else if (kind === "knock") {
-            osc.type = "triangle"; osc.frequency.setValueAtTime(240 + signHits * 45, now); osc.frequency.exponentialRampToValueAtTime(95, now + 0.08);
-            g.gain.setValueAtTime(0.13, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
-            osc.start(now); osc.stop(now + 0.1);
-          } else if (kind === "shatter") {
-            osc.type = "sawtooth"; osc.frequency.setValueAtTime(520, now); osc.frequency.exponentialRampToValueAtTime(110, now + 0.22);
-            g.gain.setValueAtTime(0.14, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
-            osc.start(now); osc.stop(now + 0.25);
-          } else {
-            osc.type = "sine"; osc.frequency.setValueAtTime(760, now); osc.frequency.exponentialRampToValueAtTime(1320, now + 0.09);
-            osc.frequency.exponentialRampToValueAtTime(980, now + 0.18);
-            g.gain.setValueAtTime(0.12, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
-            osc.start(now); osc.stop(now + 0.21);
-          }
-          setTimeout(() => ctx.close().catch(() => {}), 360);
+          const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+          const ac = new AC(), t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+          o.connect(g); g.connect(ac.destination);
+          if (kind === "clap") { o.type = "square"; o.frequency.setValueAtTime(340, t); o.frequency.exponentialRampToValueAtTime(95, t + 0.08); g.gain.setValueAtTime(0.1, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.09); o.start(t); o.stop(t + 0.1); }
+          else if (kind === "knock") { o.type = "triangle"; o.frequency.setValueAtTime(240 + signHits * 45, t); o.frequency.exponentialRampToValueAtTime(95, t + 0.08); g.gain.setValueAtTime(0.12, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.09); o.start(t); o.stop(t + 0.1); }
+          else if (kind === "shatter") { o.type = "sawtooth"; o.frequency.setValueAtTime(520, t); o.frequency.exponentialRampToValueAtTime(110, t + 0.22); g.gain.setValueAtTime(0.13, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.24); o.start(t); o.stop(t + 0.25); }
+          else { o.type = "sine"; o.frequency.setValueAtTime(760, t); o.frequency.exponentialRampToValueAtTime(1320, t + 0.09); o.frequency.exponentialRampToValueAtTime(980, t + 0.18); g.gain.setValueAtTime(0.11, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.2); o.start(t); o.stop(t + 0.21); }
+          setTimeout(() => ac.close().catch(() => {}), 360);
         } catch {}
       }
 
-      function burstFx(el, count, mode) {
-        const rect = el.getBoundingClientRect();
-        const colors = ["#FFD60A", "#FF3E8A", "#22C7E8", "#14C37A", "#FFFFFF"];
-        for (let i = 0; i < count; i++) {
-          const p = document.createElement("span");
-          p.className = "fx-piece " + (mode === "shard" ? "fx-shard" : "fx-confetti");
-          if (mode !== "shard") p.style.background = colors[i % colors.length];
-          const w = mode === "shard" ? (10 + Math.random() * 16) : (8 + Math.random() * 7);
-          const h = mode === "shard" ? (7 + Math.random() * 11) : (8 + Math.random() * 7);
-          p.style.left = (rect.left + Math.random() * Math.max(20, rect.width - w)) + "px";
-          p.style.top = (rect.top + Math.random() * Math.max(12, rect.height - h)) + "px";
-          p.style.width = w + "px"; p.style.height = h + "px";
-          p.style.setProperty("--tx", Math.round((Math.random() - 0.5) * 260) + "px");
-          p.style.setProperty("--ty", Math.round((mode === "confetti" ? -60 : 40) + Math.random() * 180) + "px");
-          p.style.setProperty("--rot", Math.round((Math.random() - 0.5) * 520) + "deg");
-          p.style.setProperty("--dur", (560 + Math.round(Math.random() * 380)) + "ms");
-          fxLayer.appendChild(p);
-          setTimeout(() => p.remove(), 980);
+      function burst(el, n, mode) {
+        const r = el.getBoundingClientRect();
+        const cols = ["#FFD60A", "#FF3E8A", "#22C7E8", "#14C37A", "#FFFFFF"];
+        for (let i = 0; i < n; i++) {
+          const s = document.createElement("span");
+          s.className = "fx-piece " + (mode === "shard" ? "fx-shard" : "fx-confetti");
+          if (mode !== "shard") s.style.background = cols[i % cols.length];
+          const w = mode === "shard" ? 10 + Math.random() * 15 : 8 + Math.random() * 7;
+          const h = mode === "shard" ? 7 + Math.random() * 11 : w;
+          s.style.left = (r.left + Math.random() * Math.max(20, r.width - w)) + "px";
+          s.style.top = (r.top + Math.random() * Math.max(12, r.height - h)) + "px";
+          s.style.width = w + "px"; s.style.height = h + "px";
+          s.style.setProperty("--tx", Math.round((Math.random() - 0.5) * 260) + "px");
+          s.style.setProperty("--ty", Math.round((mode === "confetti" ? -70 : 40) + Math.random() * 180) + "px");
+          s.style.setProperty("--rot", Math.round((Math.random() - 0.5) * 520) + "deg");
+          s.style.setProperty("--dur", (560 + Math.round(Math.random() * 360)) + "ms");
+          fxLayer.appendChild(s); setTimeout(() => s.remove(), 960);
         }
       }
 
-      // 主题切换（白日奶油 ↔ 夜间演播厅）
-      const themeBtn = $("btn-theme");
-      themeBtn.addEventListener("click", () => {
+      // 4. 主题切换
+      $("btn-theme").addEventListener("click", () => {
         const cur = document.documentElement.getAttribute("data-theme") || "light";
         const nxt = cur === "light" ? "dark" : "light";
         document.documentElement.setAttribute("data-theme", nxt);
-        themeBtn.textContent = nxt === "dark" ? "🌙" : "☀️";
-        showToast(nxt === "dark" ? "已切换至夜间演播厅主题 🌙" : "已切换至白日奶油波普主题 ☀️");
+        $("btn-theme").textContent = nxt === "dark" ? "🌙" : "☀️";
       });
 
-      // 招牌敲 5 下碎裂 + 卡通皮卡丘彩蛋
-      let signHits = 0, pikaIdx = 0;
-      const PIKA_LINES = [
-        "⚡ 皮卡~皮卡！牌子被你敲碎啦！",
-        "⚡ 十万伏特！20 条视频冲呀！",
-        "✨ 小李的奇思妙想灵感满格！",
-        "⚡ Pika~ 今天快乐准点下班！"
-      ];
-      const sign = $("site-sign"), crackPill = $("site-crack-pill"), pikaBox = $("site-pika");
+      // 5. 磁吸下载按钮 + 点击礼花
+      const magBox = $("mag-box"), dlBtn = $("btn-download");
+      magBox.addEventListener("mousemove", (e) => {
+        const r = magBox.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width / 2)) * 0.12;
+        const dy = (e.clientY - (r.top + r.height / 2)) * 0.18;
+        dlBtn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+      });
+      magBox.addEventListener("mouseleave", () => { dlBtn.style.transform = ""; });
+      dlBtn.addEventListener("click", () => {
+        if (dlBtn.classList.contains("is-disabled")) return;
+        playTone("pika"); burst(dlBtn, 28, "confetti");
+        showToast("🎉 开始下载 Win x64 完整版！");
+      });
+
+      // 6. 舞台 3D 视差 + 自动/手动打板轮播
+      const stageCard = $("stage-card");
+      stageCard.addEventListener("mousemove", (e) => {
+        const r = stageCard.getBoundingClientRect();
+        const rx = ((e.clientY - r.top) / r.height - 0.5) * -6;
+        const ry = ((e.clientX - r.left) / r.width - 0.5) * 7;
+        stageCard.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      });
+      stageCard.addEventListener("mouseleave", () => { stageCard.style.transform = ""; });
+
+      const HUAZI = ["节奏卡准 · 一条炸场！", "5 条一换 · 刷屏不重！", "60fps 硬编 · 丝滑极速！", "双击即用 · 准点下班！"];
+      let sIdx = 0, fIdx = 0;
+      const nodes = Array.from(document.querySelectorAll("#folder-rail .f-node"));
+      const d = new Date(); $("ly-badge").textContent = "LY · " + (d.getMonth() + 1) + "." + d.getDate();
+
+      function clapNext(withSound) {
+        $("clap-strip").classList.add("is-clap");
+        setTimeout(() => $("clap-strip").classList.remove("is-clap"), 200);
+        sIdx = (sIdx + 1) % 4;
+        const hz = $("huazi-live");
+        hz.className = "huazi-stage s" + sIdx;
+        hz.textContent = HUAZI[sIdx];
+        hz.style.transform = "scale(1.13)";
+        setTimeout(() => { hz.style.transform = ""; }, 220);
+        $("tl-group").textContent = "G" + (sIdx + 1) + " · 5条一换";
+        if (withSound) { playTone("clap"); burst($("btn-clap"), 12, "confetti"); }
+      }
+      $("btn-clap").addEventListener("click", () => clapNext(true));
+      setInterval(() => clapNext(false), 3600);
+      setInterval(() => {
+        nodes.forEach((el, i) => el.classList.toggle("is-on", i === fIdx));
+        fIdx = (fIdx + 1) % nodes.length;
+      }, 650);
+
+      // 7. 招牌敲 5 下碎裂 + 皮卡丘彩蛋
+      let signHits = 0, pIdx = 0;
+      const PLINES = ["⚡ 皮卡~皮卡！", "⚡ 十万伏特冲呀！", "✨ 奇思妙想满格！", "⚡ 今天准点下班！"];
+      const sign = $("site-sign"), crack = $("site-crack"), pika = $("site-pika");
       sign.addEventListener("click", () => {
         signHits += 1;
         sign.classList.remove("is-hit"); void sign.offsetWidth; sign.classList.add("is-hit");
         if (signHits < 5) {
           sign.classList.remove("lvl-1", "lvl-2", "lvl-3", "lvl-4");
           sign.classList.add("lvl-" + signHits);
-          crackPill.hidden = false; crackPill.textContent = signHits + "/5";
-          playTone("knock"); burstFx(sign, 4, "shard");
-          showToast("咔！木牌裂开了（" + signHits + "/5），再敲 " + (5 - signHits) + " 下就碎啦！");
+          crack.hidden = false; crack.textContent = signHits + "/5";
+          playTone("knock"); burst(sign, 4, "shard");
         } else {
-          playTone("shatter"); burstFx(sign, 16, "shard");
-          sign.hidden = true; pikaBox.hidden = false;
+          playTone("shatter"); burst(sign, 16, "shard");
+          sign.hidden = true; pika.hidden = false;
           setTimeout(() => playTone("pika"), 160);
-          showToast("⚡ 咔嚓！牌子碎啦，野生皮卡丘蹦出来啦！");
+          showToast("⚡ 皮卡丘登场！");
         }
       });
       $("site-pika-btn").addEventListener("click", () => {
-        pikaIdx = (pikaIdx + 1) % PIKA_LINES.length;
-        $("site-pika-quote").textContent = PIKA_LINES[pikaIdx];
-        pikaBox.classList.remove("is-zap"); void pikaBox.offsetWidth; pikaBox.classList.add("is-zap");
-        playTone("pika"); burstFx(pikaBox, 10, "confetti");
+        pIdx = (pIdx + 1) % PLINES.length;
+        $("site-pika-quote").textContent = PLINES[pIdx];
+        pika.classList.remove("is-zap"); void pika.offsetWidth; pika.classList.add("is-zap");
+        playTone("pika"); burst(pika, 12, "confetti");
       });
       $("site-pika-reset").addEventListener("click", () => {
-        signHits = 0; pikaBox.hidden = true; crackPill.hidden = true;
+        signHits = 0; pika.hidden = true; crack.hidden = true;
         sign.classList.remove("is-hit", "lvl-1", "lvl-2", "lvl-3", "lvl-4"); sign.hidden = false;
-        showToast("已重新挂好木牌，可以再敲 5 下！");
       });
 
-      // 交互式打板机 + 4 套综艺花字切换 + 10 组文件夹跑马高亮
-      const HUAZI_SAMPLES = [
-        "节奏卡准 · 一条就够炸场！",
-        "5 条一换花字 · 刷屏不重样✨",
-        "60fps 显卡狂飙 · 20 条轻松出！",
-        "双击即用 · 告别繁琐剪辑！"
-      ];
-      let styleIdx = 0, folderLit = 0;
-      const clapper = $("clapper-top"), huazi = $("demo-huazi");
-      const folderChips = Array.from(document.querySelectorAll("#demo-folders .df-chip"));
-      const nowD = new Date();
-      $("demo-ly-tag").textContent = "LY · " + (nowD.getMonth() + 1) + "." + nowD.getDate() + "（前3s）";
-
-      function triggerClap() {
-        clapper.classList.add("is-clap");
-        setTimeout(() => clapper.classList.remove("is-clap"), 210);
-        styleIdx = (styleIdx + 1) % 4;
-        huazi.className = "demo-huazi-preview style-" + styleIdx;
-        huazi.textContent = HUAZI_SAMPLES[styleIdx];
-        huazi.style.transform = "scale(1.12)";
-        setTimeout(() => { huazi.style.transform = ""; }, 220);
-        playTone("clap");
-        burstFx($("btn-clap"), 10, "confetti");
-      }
-      $("btn-clap").addEventListener("click", triggerClap);
-      setInterval(() => {
-        folderChips.forEach((c, i) => c.classList.toggle("is-lit", i === folderLit));
-        folderLit = (folderLit + 1) % folderChips.length;
-      }, 900);
-
-      // 批量算力试算胶囊
-      document.querySelectorAll(".calc-pill").forEach((b) => {
-        b.addEventListener("click", () => {
-          document.querySelectorAll(".calc-pill").forEach((x) => x.classList.remove("is-active"));
-          b.classList.add("is-active");
-          const n = Number(b.dataset.n) || 20;
-          $("calc-groups").textContent = Math.max(1, Math.ceil(n / 5)) + " 组";
-          $("calc-dedup").textContent = "0 重复";
-        });
-      });
-
-      // 3D 微倾视差交互（仅桌面鼠标）
-      [$("tilt-dl-card"), $("tilt-demo-card")].forEach((card) => {
-        if (!card) return;
-        card.addEventListener("mousemove", (e) => {
-          const r = card.getBoundingClientRect();
-          const rx = ((e.clientY - r.top) / r.height - 0.5) * -5;
-          const ry = ((e.clientX - r.left) / r.width - 0.5) * 6;
-          card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-        });
-        card.addEventListener("mouseleave", () => { card.style.transform = ""; });
-      });
-
-      // 下载按钮点击礼花庆贺
-      const dlBtn = $("btn-download");
-      dlBtn.addEventListener("click", () => {
-        if (dlBtn.classList.contains("is-disabled")) return;
-        playTone("pika");
-        burstFx(dlBtn, 26, "confetti");
-        showToast("🎉 已开始下载 Win x64 全量完整版！解压双击 .exe 即可使用");
-      });
-
-      $("btn-copy-sha").addEventListener("click", async () => {
-        if (!currentSha) return;
-        try {
-          await navigator.clipboard.writeText(currentSha);
-          showToast("✓ 已复制 SHA256 校验码");
-        } catch {}
-      });
-
-      // 滚动入场弹簧动画
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((en, idx) => {
-          if (en.isIntersecting) {
-            setTimeout(() => en.target.classList.add("is-visible"), idx * 70);
-            io.unobserve(en.target);
+      // 8. 滚动数字飙升 + Bento 弹簧显现
+      let counted = false;
+      const mObs = new IntersectionObserver((entries) => {
+        if (counted || !entries.some((e) => e.isIntersecting)) return;
+        counted = true;
+        document.querySelectorAll(".metric-num").forEach((el) => {
+          const target = Number(el.dataset.target || 0);
+          const pre = el.dataset.prefix || "", suf = el.dataset.suffix || "";
+          const t0 = performance.now(), dur = 750;
+          function step(now) {
+            const k = Math.min(1, (now - t0) / dur);
+            const val = Math.round(target * (1 - Math.pow(1 - k, 3)));
+            el.textContent = pre + val + suf;
+            if (k < 1) requestAnimationFrame(step);
           }
+          requestAnimationFrame(step);
+        });
+      }, { threshold: 0.25 });
+      mObs.observe($("metrics-bar"));
+
+      const bObs = new IntersectionObserver((entries) => {
+        entries.forEach((en, i) => {
+          if (en.isIntersecting) { setTimeout(() => en.target.classList.add("is-in"), i * 80); bObs.unobserve(en.target); }
         });
       }, { threshold: 0.12 });
-      document.querySelectorAll(".feat-card").forEach((el) => io.observe(el));
+      document.querySelectorAll(".bento").forEach((b) => bObs.observe(b));
 
-      // 动态拉取 latest.json 渲染最新版本
+      // 9. SHA256 复制与动态 latest.json
+      $("btn-sha").addEventListener("click", async () => {
+        if (!currentSha) return;
+        try { await navigator.clipboard.writeText(currentSha); showToast("✓ 已复制 SHA256"); } catch {}
+      });
       fetch("./latest.json?t=" + Date.now(), { cache: "no-store" })
-        .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
         .then((m) => {
           const ver = "v" + String(m.version || "1.0.0").replace(/^v/i, "");
           const mb = m.size_bytes ? (m.size_bytes / 1048576).toFixed(1) + " MB" : "完整版";
-          const pub = (m.published_at || "").slice(0, 10) || "最新";
           $("nav-ver").textContent = "Win x64 · " + ver;
           $("meta-ver").textContent = ver;
           $("meta-size").textContent = mb;
-          $("meta-date").textContent = pub;
-          $("notes-title").textContent = "小李的奇思妙想-巧思工坊 " + ver + " 发布日志";
+          $("notes-title").textContent = "小李的奇思妙想-巧思工坊 " + ver;
           $("notes-ver").textContent = ver;
-          $("notes-body").textContent = m.notes || "全量内置 FFmpeg 9.1，解压后双击 .exe 即可运行。";
+          $("notes-body").textContent = m.notes || "解压双击 .exe 即用。";
           if (m.download_url) {
-            dlBtn.href = m.download_url;
-            dlBtn.classList.remove("is-disabled");
-            $("dl-btn-label").textContent = "立即下载 Windows x64 完整版（" + ver + "）";
+            dlBtn.href = m.download_url; dlBtn.classList.remove("is-disabled");
+            $("dl-label").textContent = "立即下载 Windows x64（" + ver + "）";
           }
-          if (m.sha256) {
-            currentSha = m.sha256;
-            $("meta-sha").textContent = "SHA256: " + m.sha256;
-            $("sha-row").hidden = false;
-          }
+          if (m.sha256) { currentSha = m.sha256; $("btn-sha").hidden = false; }
         })
-        .catch(() => {
-          $("nav-ver").textContent = "Win x64 · 准备中";
-          $("dl-btn-label").textContent = "等待首发安装包同步完成…";
-          $("notes-body").textContent = "发布完成后刷新页面即可直达最新 Windows x64 完整包下载。";
-        });
+        .catch(() => { $("dl-label").textContent = "刷新重试获取最新版本"; });
     })();
   </script>
 </body>
