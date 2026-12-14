@@ -1,15 +1,15 @@
 {
   "app_name": "小李的奇思妙想-巧思工坊",
-  "version": "1.2.0",
-  "tag": "v1.2.0",
+  "version": "1.3.0",
+  "tag": "v1.3.0",
   "platform": "win-x64",
-  "filename": "Xiaoli-QiaosiStudio-v1.2.0-win-x64.zip",
-  "download_url": "https://github.com/ly283370126-cpu/qiaosi-studio-releases/releases/download/v1.2.0/Xiaoli-QiaosiStudio-v1.2.0-win-x64.zip",
+  "filename": "Xiaoli-QiaosiStudio-v1.3.0-win-x64.zip",
+  "download_url": "https://github.com/ly283370126-cpu/qiaosi-studio-releases/releases/download/v1.3.0/Xiaoli-QiaosiStudio-v1.3.0-win-x64.zip",
   "site_url": "https://ly283370126-cpu.github.io/qiaosi-studio-releases/",
-  "size_bytes": 133635857,
-  "sha256": "a59e0ea00e432353b321a74bc0686179f85f044feabea9f02b073046780a227f",
-  "published_at": "2026-12-14T10:02:02Z",
-  "notes": "重磅升级 v1.2.0：1）新增零依赖「启动即抓 + 后台持续增量抓取」剪映缓存引擎（jy_watcher.py）：自动识别混合双根落盘，补全 Cache/effect 遗漏的 50+ 字体，两周期稳态校验防半截文件，默认开启 copy-on-stable 持久化拷贝防剪映 30 天自动清理，并与加密便携包无缝合并；2）后端与桌面端全链路防卡死深度升级：修复 64KB 管道死锁、彻底移除 597.8 MiB rp.db 慢速扫描、锁外 SMB I/O 与 async /api/health、edge_tts 超时限流与原子写、云盘 SMB 熔断、子进程注册即时取消、桌面端 http.client 直连探活防代理卡死与重启防锁、前端 AbortController 超时与防重入轮询；3）官网重磅新增两位男士真人彩蛋天团：支持全屏自由拖拽、位置记忆、点击充气大锤猛砸与 5 档爆笑表情连续切换！",
+  "size_bytes": 133651300,
+  "sha256": "358d5e1199766f903cf3d1ad8f3ccb53671e72ea751ad9df7c5f078e9ee5239a",
+  "published_at": "2026-12-14T10:45:18Z",
+  "notes": "重大升级 v1.3.0：1）新增「加密共享 AI API 配置串（QS-AI1:...）」：使用 PBKDF2-SHA256 + AES-256-GCM 加密，其他电脑打开「AI 设置」粘贴共享串并输口令即可一键自动连上 Gemini/DeepSeek/OpenAI 兼容接口并测速，绝不泄密到公开仓；2）新增「自适应硬件算力探测 + 实时资源守护进程（core/hw_scheduler.py）」：自动识别任意电脑 CPU/内存/显卡显存与最快硬编码器（NVENC/QSV/AMF/libx264），默认开启「自动守护满速」动态榨干高配机器算力（最高 6 路并发！），实时监控内存与显存防爆仓，遇 OOM/NVENC 异常自动降档重试保整批零崩溃；3）阶段 0 花字字幕预绘升级多核并发 + 单条故障隔离；4）隔离并发任务临时目录防互删。",
   "has_assets_pack": true,
   "assets_size_bytes": 367100087,
   "assets_summary": {
@@ -24,8 +24,8 @@
   "download_gate": {
     "alg": "PBKDF2-SHA256+AES-256-GCM",
     "iter": 150000,
-    "salt": "axdM9/aD/+wd32bvroY92Q==",
-    "iv": "iJVB0vRnqYDD5cMP",
-    "ct": "nXVNgtskvGubyZrFki2rDfJgQsxbvGr8TVSB0gtGLyCi8+Ce1YQ0fta+cNhkGUkh/aFC3vk4WMMVfQnlllaNvPzC+owGXX/CP2HBYCPF1KktObdhvpkKd6z8NR8xBwDzhbtEJc+AzI3k2ujKKxzi0bdVO1ws/0nhreSaEV8rC4/adGQshuFUCG4tpGOBYTccX8SYPjzFOLL7vahtbWVgZ47yhv1TNz9BzMPYKHRy4M1nn88hWKud0OdAuyfG5wMsGDyzBNyADZakmu9keo8FI/6ACiXnAUymlEKeL2vZAeKlfEMRtVUv39mNtjJ7sDiVl+Ovhk2Rt3vZIzZJ5YIYDS13rwgHti8ihDGVYMgDY31HPVAvv7togTMkgVUpeaHZkT8pKBKzx7u9Q1bHRWG5czPXr4mKg9obSPgTZgFl3aIj/KB4CBxCYaONpWzGjadj+OVU5LVMc85TR0bX4z3PwIFkX8DDbIFjlS0NxrkXtnKRzB92eIJRSVi8HnrTQs6CV8rndRvD164LxlyffUACR/ELVUpwG8cgDw3xVd0X6tG8Ehhc0UwhJr7kngFWzzlQZ23yXwj0Gsf7GBJ5HmUUIMgen0V52HQ5wMNDloas6bJCoJ5Vyd32wRKR9+K7YHaqQel7azVEI32086jqzE8H1H3qW24fHfmIGC46OXYpMMlY5saF5x8sVHlp23hdNC+85K4pB8xjgmcF90zTqQVKGlVJqBBG6ie7NHRHFW9teGq7oP8Up4gU00MBYByT6F/dB+dMlCWyUnBQ0RJOI2wdhRWRBHKofcehlCBg3CHX+z2uTr5avGxIlgXfzVxIXC8JFH73G+Ja6d072LuNV+b78+Kr22JJYMQ5a0G15WTH070nyjrAFyLqUTNk2v25BvVLEM1pk6V291wW9z67sGHjjaNcrlaBew9I8Ip07utdy3TNG+CBHDHYjcb8rp8v7MZR8hd6zRgi0cRpJHrl8f8qch9F9i0Yr5lnm+tqYnG+IPaq6B2Zjwr8GCDDiW25Cw8="
+    "salt": "lNMUJAbmpjp9fCoQ6QzwsQ==",
+    "iv": "0WQQe3GHjnpgkctj",
+    "ct": "NhqOTErXS0aRu4/dW2T7xkVQsQWtZYMnYJhruUJTdi3iR1dtRvn5CI6dCTmeEfJw2NKfqN+vV7KsvKPmUOkSTA3VGTksfZ4y0xB5EnXgotq2GdLsVqV7Movlm2Yk3loHKzJJnVIJ3YjKJcgpYndkOU5a+zn1SpXJoFeXpsGuDFzK7iKazgrtx3XYO3QoiRQw81Nc7EmWRWvBbg1XH+FaC/cW1jPk7Tq0NBpl6vhmIBYQJXVfhCoLOfkvGPWC87UsBCM0B710kg+IGVdxDAdDiSrikPzkWiyEqqKpjqY9Fb0/fKBq/hy1t93hF4eSyHXx36tZ9EQ/zCJYD7pZh8w0FhbcM/4zE4PunPpPMGXvKGkxuLzqigsWiRGqG1us2TnBDv9BLl5iCI8Q0beqzWi5qj3cXGRBsM8rhTcU8iufhiNOrEJxrIfD7WQNjggYcJpgwhlQy1EB8VjpdnCTfFBOUWNZalxgg4PlyDVVGxYT6dP1AwuLiNNBzpwJS4qMhdWU13Mhk7ENKkeNbp+3mOigC3aU3+A40/hrAlIcZg+iGbwOqxfbe7AMiU/GKQj6DKDwd82+b2oHxqCXdTQsi+rYzIGXAp4uAbYQt+udU25mOSzCmawRARDV0O9l4I4PNyXFyWn890QLIW/9zw3FIUmOFydqkzp2QJfggH3HwxOIuZFHGN8mQBLRoqlYz5JNzraaR52tcAsvmJhSz9I/BK14momrkm3UvP7NKNZXmofG5GhV49Ol5ZyX93qQycq3+8x0NPzrt9TR3Yu5RxP5k4l0DnGSWfFErNJtzDP6PqPSFLVuZPPjkcKBfKDv0vbMslXjgVJmOtbf8oR5Iz0k6/lygzUXV7tjOQxamPolczK9RJuFa8Lg8TYwLbySxXO+Ub8xJeTFJ6cOz+HbiifBVUZIUZbUAJVwTPXBn4V/4DpWQmbDzM2A75lcWA7+yH3ZQTedc23CprYJZwpjfbNQa/PBhEZpRd7lyXdJXqWz3iS7QrVphwgxb+fq2kgBqdLOMlA="
   }
 }
