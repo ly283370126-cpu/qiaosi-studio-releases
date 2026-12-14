@@ -644,6 +644,27 @@
     }
     .vm-notes { font-size: 14px; line-height: 1.7; color: var(--text-2); white-space: pre-wrap; margin-bottom: 14px; }
     .vm-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .pw-input {
+      width: 100%; padding: 12px 14px; border-radius: 12px; border: 2.5px solid var(--ink);
+      font-size: 15px; background: var(--bg-subtle); color: var(--ink); outline: none;
+      margin: 8px 0 6px; box-sizing: border-box;
+    }
+    .pw-input:focus { border-color: #06B6D4; background: #fff; }
+    .pw-err { font-size: 13px; color: #E11D48; min-height: 18px; margin-bottom: 8px; }
+    .dl-choice {
+      display: flex; flex-direction: column; gap: 10px; margin-top: 10px;
+    }
+    .dl-choice-btn {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 16px; border-radius: 14px; border: 2.5px solid var(--ink);
+      background: var(--yellow); color: var(--ink); text-decoration: none;
+      box-shadow: 4px 4px 0 #1B1B20; font-size: 15px; cursor: pointer;
+      transition: transform 120ms, box-shadow 120ms;
+    }
+    .dl-choice-btn.is-alt { background: #67E8F9; }
+    .dl-choice-btn:hover { transform: translate(-1px, -1px); box-shadow: 6px 6px 0 #1B1B20; }
+    .dl-choice-meta { font-size: 12px; opacity: 0.85; font-family: system-ui, sans-serif; }
+    .dl-tip { font-size: 12.5px; line-height: 1.6; color: var(--text-2); margin-top: 10px; background: var(--bg-subtle); padding: 9px 12px; border-radius: 10px; }
 
     .toast {
       position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(20px);
@@ -879,6 +900,40 @@
     <footer>⚡ 敲顶部木牌 5 下有彩蛋</footer>
   </div>
 
+  <!-- 密码解锁下载弹窗（输一次密码本页有效，零明文密码） -->
+  <div id="dl-gate-bg" class="ver-modal-bg" hidden>
+    <div class="ver-modal" role="dialog" aria-modal="true">
+      <div class="vm-head">
+        <span class="vm-title" id="dg-title">输入安装密码</span>
+        <button id="btn-dg-close" class="vm-close" type="button" aria-label="关闭">×</button>
+      </div>
+      <div id="dg-form-box">
+        <div class="vm-notes" style="margin-bottom:6px">请输入内部分发密码解锁主程序与剪映完整视觉缓存包（本页只需输入一次）。</div>
+        <input id="dg-pw-input" class="pw-input" type="password" placeholder="请输入安装密码" autocomplete="off">
+        <div id="dg-err" class="pw-err"></div>
+        <div class="vm-foot">
+          <span class="mini-chip">AES-256 校验</span>
+          <button id="btn-dg-unlock" class="dl-choice-btn" type="button" style="padding:9px 18px;font-size:14px">解锁下载</button>
+        </div>
+      </div>
+      <div id="dg-links-box" hidden>
+        <div class="dl-choice">
+          <a id="dg-link-app" class="dl-choice-btn" href="#" download>
+            <span>① 下载主程序安装包</span>
+            <span id="dg-meta-app" class="dl-choice-meta">--</span>
+          </a>
+          <a id="dg-link-assets" class="dl-choice-btn is-alt" href="#" download hidden>
+            <span>② 下载剪映视觉缓存包</span>
+            <span id="dg-meta-assets" class="dl-choice-meta">--</span>
+          </a>
+        </div>
+        <div class="dl-tip" id="dg-tip">
+          挂载方法：打开软件 →「3 一条龙出片」→「导入缓存包」，选择该 zip 并输入同一密码即可自动挂载（含 240 款原版花字、56 个 LUT、857 条音效、30 首健康音乐、73 个屏幕特效、180 个动态贴纸；80 款 AI 配音联网即用）。
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- 轻量版本说明浮窗（点击右上角版本胶囊打开） -->
   <div id="ver-modal-bg" class="ver-modal-bg" hidden>
     <div class="ver-modal" role="dialog" aria-modal="true">
@@ -1109,6 +1164,80 @@
       $("btn-vm-close").addEventListener("click", () => { modalBg.hidden = true; });
       modalBg.addEventListener("click", (e) => { if (e.target === modalBg) modalBg.hidden = true; });
 
+      // 密码解锁下载弹窗（Web Crypto PBKDF2-SHA256 + AES-256-GCM，页面不含任何明文密码）
+      let gateData = null, unlockedPayload = null;
+      const dgBg = $("dl-gate-bg"), dgPw = $("dg-pw-input"), dgErr = $("dg-err");
+      function b64ToBytes(b64) {
+        const bin = atob(b64), out = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+        return out;
+      }
+      async function decryptGate(gate, password) {
+        const enc = new TextEncoder();
+        const keyMat = await crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveKey"]);
+        const key = await crypto.subtle.deriveKey(
+          { name: "PBKDF2", salt: b64ToBytes(gate.salt), iterations: gate.iter || 150000, hash: "SHA-256" },
+          keyMat,
+          { name: "AES-GCM", length: 256 },
+          false,
+          ["decrypt"]
+        );
+        const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64ToBytes(gate.iv) }, key, b64ToBytes(gate.ct));
+        return JSON.parse(new TextDecoder().decode(plain));
+      }
+      function renderUnlockedLinks(pl) {
+        unlockedPayload = pl;
+        $("dg-title").textContent = "已解锁 · 选择下载";
+        $("dg-form-box").hidden = true;
+        $("dg-links-box").hidden = false;
+        const appMb = pl.app?.size_bytes ? (pl.app.size_bytes / 1048576).toFixed(1) + " MB" : "完整版";
+        $("dg-link-app").href = pl.app.url;
+        $("dg-meta-app").textContent = appMb;
+        if (pl.assets && pl.assets.url) {
+          const aMb = pl.assets.size_bytes ? (pl.assets.size_bytes / 1048576).toFixed(1) + " MB" : "AES-256";
+          $("dg-link-assets").href = pl.assets.url;
+          $("dg-meta-assets").textContent = aMb + " · 加密";
+          $("dg-link-assets").hidden = false;
+        }
+      }
+      function openGateModal() {
+        dgBg.hidden = false;
+        dgErr.textContent = "";
+        if (unlockedPayload) {
+          renderUnlockedLinks(unlockedPayload);
+        } else {
+          $("dg-title").textContent = "输入安装密码";
+          $("dg-form-box").hidden = false;
+          $("dg-links-box").hidden = true;
+          setTimeout(() => dgPw.focus(), 60);
+        }
+      }
+      async function tryUnlock() {
+        if (!gateData) return;
+        const pw = dgPw.value || "";
+        if (!pw) { dgErr.textContent = "请输入密码"; return; }
+        dgErr.textContent = "正在校验…";
+        try {
+          const pl = await decryptGate(gateData, pw);
+          try { sessionStorage.setItem("qs_dl_unlocked", JSON.stringify(pl)); } catch {}
+          renderUnlockedLinks(pl);
+          showToast("✓ 解锁成功");
+        } catch {
+          dgErr.textContent = "密码不正确，请重试";
+          dgPw.select();
+        }
+      }
+      $("btn-dg-close").addEventListener("click", () => { dgBg.hidden = true; });
+      dgBg.addEventListener("click", (e) => { if (e.target === dgBg) dgBg.hidden = true; });
+      $("btn-dg-unlock").addEventListener("click", tryUnlock);
+      dgPw.addEventListener("keydown", (e) => { if (e.key === "Enter") tryUnlock(); });
+      dlBtn.addEventListener("click", (e) => {
+        if (gateData) {
+          e.preventDefault();
+          openGateModal();
+        }
+      });
+
       async function copySha() {
         if (!currentSha) return;
         try { await navigator.clipboard.writeText(currentSha); showToast("✓ 已复制 SHA256"); } catch {}
@@ -1123,12 +1252,25 @@
           const mb = m.size_bytes ? (m.size_bytes / 1048576).toFixed(1) + " MB" : "完整版";
           $("nav-ver").textContent = "Win x64 · " + ver;
           $("meta-ver").textContent = ver;
-          $("meta-size").textContent = mb;
+          $("meta-size").textContent = m.has_assets_pack ? (mb + " + 缓存包") : mb;
           $("sync-ver").textContent = ver;
           $("notes-title").textContent = "巧思工坊 " + ver;
           $("notes-ver").textContent = ver + " · " + mb;
           $("notes-body").textContent = m.notes || "解压双击即用。";
-          if (m.download_url) {
+          if (m.download_gate && m.download_gate.ct) {
+            gateData = m.download_gate;
+            try {
+              const saved = sessionStorage.getItem("qs_dl_unlocked");
+              if (saved) {
+                const parsed = JSON.parse(saved);
+                if (parsed?.app?.url === m.download_url) unlockedPayload = parsed;
+              }
+            } catch {}
+            dlBtn.href = "#unlock";
+            dlBtn.removeAttribute("download");
+            dlBtn.classList.remove("is-disabled");
+            $("dl-label").textContent = "输密码下载 " + ver;
+          } else if (m.download_url) {
             dlBtn.href = m.download_url; dlBtn.classList.remove("is-disabled");
             $("dl-label").textContent = "下载 Win x64";
           }

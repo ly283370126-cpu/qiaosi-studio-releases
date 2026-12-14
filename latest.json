@@ -1,13 +1,31 @@
 {
   "app_name": "小李的奇思妙想-巧思工坊",
-  "version": "1.1.0",
-  "tag": "v1.1.0",
+  "version": "1.1.1",
+  "tag": "v1.1.1",
   "platform": "win-x64",
-  "filename": "Xiaoli-QiaosiStudio-v1.1.0-win-x64.zip",
-  "download_url": "https://github.com/ly283370126-cpu/qiaosi-studio-releases/releases/download/v1.1.0/Xiaoli-QiaosiStudio-v1.1.0-win-x64.zip",
+  "filename": "Xiaoli-QiaosiStudio-v1.1.1-win-x64.zip",
+  "download_url": "https://github.com/ly283370126-cpu/qiaosi-studio-releases/releases/download/v1.1.1/Xiaoli-QiaosiStudio-v1.1.1-win-x64.zip",
   "site_url": "https://ly283370126-cpu.github.io/qiaosi-studio-releases/",
-  "size_bytes": 130597425,
-  "sha256": "6f2dbc089c6a2b070726fb385121cd2dd2eb50229c319054973680d9a7c54c18",
-  "published_at": "2026-12-14T08:28:16Z",
-  "notes": "新版本重磅升级：1）全量挂载本机剪映缓存（字体、原版花字 effectStyle.json、动态贴纸、LUT 滤镜、屏幕特效、健康配乐与音效，自动剔除损坏与异常声道音频），并在「2 后期精修」支持剪映原生花字双底预览、音乐搜索与内联 AI 配音试听/合成；2）新增 80 款纯正普通话男女声 AI 配音引擎（40 女 + 40 男，支持自动分句、静音裁剪、限速控时与响度归一化）；3）新增云盘多目录扫描/快载索引与语义分类池自动匹配（内置双重合规拦截、季节筛选与在盘校验）；4）全新「3 一条龙出片」工作台：只给文案即可全自动完成配音、选材、花字与单进程 NVENC 批量成片；5）四大轮换参数完全解耦，可独立自由设置每几条换文案、花字、音乐与 AI 配音（填 0 表示固定不换）。"
+  "size_bytes": 133577550,
+  "sha256": "89a2a296ebddc2f2b3cd29ebd3c97a1fa75777da1f26ef37cdc1ede8c6b76e97",
+  "published_at": "2026-12-14T08:48:22Z",
+  "notes": "新版本重大升级：1）新增完整视觉剪映便携缓存包（240 款原版花字、56 个 LUT 滤镜、857 条音效、30 首精选健康音乐、73 个屏幕特效、180 个动态贴纸），采用 AES-256 加密与相对路径挂载，热更新自动保留；2）软件「3 一条龙出片」新增「导入缓存包」弹窗，一键输入密码自动解密挂载并毫秒级刷新；3）官网升级密码解锁下载（PBKDF2-SHA256 + AES-256-GCM 前端本地校验，页面零明文密码）；4）80 款纯普通话 AI 配音联网即用；5）优化剪映音频列表与试听路径，跳过剪映数据库慢速全表扫描。",
+  "has_assets_pack": true,
+  "assets_size_bytes": 367100087,
+  "assets_summary": {
+    "fonts": 0,
+    "floral_styles": 240,
+    "dynamic_stickers": 180,
+    "lut_filters": 56,
+    "screen_effects": 73,
+    "bgms": 30,
+    "sfxs": 857
+  },
+  "download_gate": {
+    "alg": "PBKDF2-SHA256+AES-256-GCM",
+    "iter": 150000,
+    "salt": "VUlcBD1vw57pu/9stNmkmA==",
+    "iv": "ug8PzudGJKOi9Bgv",
+    "ct": "ZQTarncFEgEiki9Hn82XymP0ZdeUTNzgtR9U/3yTxNYNtYOM6R+Y7rWYSSRgBOa70orDR1g59CkDg0xBasG9fJuXQ2sRGLIbmhqtHm9gNn3vXHMgKnp0d/7H1Nh4lCCmKTgCbmYxJ7O9zkU3XPzQloLlJJFCNueUMkuoRPpUvBBZ3G/Yxv5MHoOjUsUKMUduRfcOp8wH4G0k35Us0CQuwEA+5dkyK27oLHd6OtuGCy3/xtr4FVllYyM/pM8vvC+I4sFvKqK/vLvT26n24+hxpukXmfIgNBwxrerKHPkA25Aus5NzE7yFJQZoSlvhaqJsVQVAnTbXLMJUKg9wrFttlOLEiI7nXwy4G1dR9Gpov+v2DiXYTHBiBTzcmGwWbbrhXehnMuX/gXMVxmf5bKZzm/aeOSO8McILVsyzjD21HO0TGVFfVOzAHTCG7NnOwG+pa3KN5N5AJmP3XP6EZNwqQLLsACB2VWJcQsJlsSOjpivhOClp2EdYGFYBkOJdw7vrv/pWLzTxexN2SbnouZrfBA4z9GmDQ04D25OmZDEnu8CmgF47WS9EZkRJtGhLUhV/gWaeISNU6WGC2tmeIDQxW1guFt9twFbcf4UJoz3DsNMvffqnMyx3YPUiFU/N/GVVcD+aTFtq7waeXFy1CIji4n+ptmNhx0XhWWIgCTnGJ8r+pgp0G5rcBG14op3uDt9UNlBVxw4//Oqxv9O5WHe0gcUBoklPXd0/WtZdFrzEyzcqSknooyvwmF5ifV7z10H4U/wF37kx7/wt9fp1NiOjKscAbsjW7zVx7Bo2ToHv49iR1bFAi848cUCGC9RZkzk6otZZ9lVeZzpstMU7SJtwsZuGKOq3Rq2Ojxn5UtqzKxYbBQog+akGbd4U3DMrDpLJhh4u/aVvsK5oNRieRheUTIC62HDlOOw+/fom5moXvTlz38hlHcX8Ri/v3f0hvPZTeE4lOg0EMTLYQygD7IqC2aAo2l50frhCTCqEZ6nbz2eHPIWRSQnpQzIFGp9uQmo="
+  }
 }
