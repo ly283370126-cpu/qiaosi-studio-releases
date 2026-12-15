@@ -706,6 +706,7 @@
       transition: transform 120ms, box-shadow 120ms;
     }
     .dl-choice-btn.is-alt { background: #67E8F9; }
+    .dl-choice-btn.is-pan { background: linear-gradient(120deg, #D7F9E9 0%, #6EE7B7 100%); color: #052214; }
     .dl-choice-btn:hover { transform: translate(-1px, -1px); box-shadow: 6px 6px 0 #1B1B20; }
     .dl-choice-meta { font-size: 12px; opacity: 0.85; font-family: system-ui, sans-serif; }
     .dl-tip { font-size: 12.5px; line-height: 1.6; color: var(--text-2); margin-top: 10px; background: var(--bg-subtle); padding: 9px 12px; border-radius: 10px; }
@@ -1558,6 +1559,13 @@
             </a>
             <button id="dg-copy-assets" class="dl-copy-mini" type="button" title="复制当前线路直链到迅雷/IDM">📋 复制</button>
           </div>
+          <div class="dl-row" id="dg-row-pan-assets" hidden>
+            <a id="dg-link-pan-assets" class="dl-choice-btn is-pan" href="#" target="_blank" rel="noopener noreferrer">
+              <span>☁️ 夸克网盘极速分流 · 缓存包</span>
+              <span id="dg-meta-pan-assets" class="dl-choice-meta">350.1 MB · 推荐</span>
+            </a>
+            <button id="dg-copy-pan-assets" class="dl-copy-mini" type="button" title="复制夸克口令与链接">📋 口令</button>
+          </div>
           <button id="dg-btn-copy-ai" class="dl-choice-btn is-alt" type="button" hidden style="border-style:dashed">
             <span id="dg-ai-btn-title">③ 复制内置 DeepSeek 共享串</span>
             <span class="dl-choice-meta">QS-AI1 · 密文</span>
@@ -1893,6 +1901,30 @@
         showToast(`🚀 正在通过「${DL_ROUTES[currentRouteKey].name}」下载缓存包，若慢请换线`);
       });
 
+      // 国内网盘极速分流配置（仅在密码解锁后展示）
+      const PAN_MIRRORS = {
+        assets: {
+          label: "夸克网盘（缓存包）",
+          url: "https://pan.quark.cn/s/1ade0a0418de",
+          token: "/~4b053d1004~:/",
+          shareText: "「Xiaoli-QiaosiStudio-Assets-v1.1.1-win-x64.zip」夸克网盘极速分流\n/~4b053d1004~:/\n链接：https://pan.quark.cn/s/1ade0a0418de"
+        }
+      };
+
+      $("dg-copy-pan-assets")?.addEventListener("click", async () => {
+        const p = PAN_MIRRORS.assets;
+        if (!p) return;
+        try {
+          await navigator.clipboard.writeText(p.shareText);
+          showToast("✓ 已复制夸克口令与链接，打开夸克即可秒下");
+        } catch {
+          prompt("请复制下方夸克网盘分享口令：", p.shareText);
+        }
+      });
+      $("dg-link-pan-assets")?.addEventListener("click", () => {
+        showToast("☁️ 正在打开夸克网盘极速分流（视觉缓存包）");
+      });
+
       function renderUnlockedLinks(pl) {
         unlockedPayload = pl;
         $("dg-title").textContent = "已解锁 · 选择加速下载";
@@ -1904,8 +1936,14 @@
           const aMb = pl.assets.size_bytes ? (pl.assets.size_bytes / 1048576).toFixed(1) + " MB" : "AES-256";
           $("dg-meta-assets").textContent = aMb + " · 加密";
           $("dg-row-assets").hidden = false;
+          if (PAN_MIRRORS.assets?.url) {
+            $("dg-link-pan-assets").href = PAN_MIRRORS.assets.url;
+            $("dg-meta-pan-assets").textContent = aMb + " · 国内推荐";
+            $("dg-row-pan-assets").hidden = false;
+          }
         } else {
           $("dg-row-assets").hidden = true;
+          $("dg-row-pan-assets").hidden = true;
         }
         refreshDownloadRouteUI();
         const aiBtn = $("dg-btn-copy-ai");
