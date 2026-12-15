@@ -632,7 +632,7 @@
       display: flex; align-items: center; justify-content: center; padding: 20px;
     }
     .ver-modal {
-      width: min(460px, 100%); padding: 20px 22px; border-radius: 22px;
+      width: min(490px, 100%); max-height: 90vh; overflow-y: auto; padding: 20px 22px; border-radius: 22px;
       background: var(--surface); border: var(--bd); box-shadow: 8px 8px 0 var(--yellow);
       animation: popIn 320ms var(--spring) both;
     }
@@ -1552,6 +1552,13 @@
             </a>
             <button id="dg-copy-app" class="dl-copy-mini" type="button" title="复制当前线路直链到迅雷/IDM">📋 复制</button>
           </div>
+          <div class="dl-row" id="dg-row-pan-app" hidden>
+            <a id="dg-link-pan-app" class="dl-choice-btn is-pan" href="#" target="_blank" rel="noopener noreferrer">
+              <span>☁️ 夸克网盘极速分流 · 主程序</span>
+              <span id="dg-meta-pan-app" class="dl-choice-meta">127.5 MB · 国内推荐</span>
+            </a>
+            <button id="dg-copy-pan-app" class="dl-copy-mini" type="button" title="复制夸克口令与链接">📋 口令</button>
+          </div>
           <div class="dl-row" id="dg-row-assets" hidden>
             <a id="dg-link-assets" class="dl-choice-btn is-alt" href="#" download>
               <span>② 下载剪映视觉缓存包</span>
@@ -1903,6 +1910,12 @@
 
       // 国内网盘极速分流配置（仅在密码解锁后展示）
       const PAN_MIRRORS = {
+        app: {
+          label: "夸克网盘（主程序）",
+          url: "https://pan.quark.cn/s/831705410972",
+          token: "/~d8f33d0zYK~:/",
+          shareText: "「Xiaoli-QiaosiStudio-v1.5.0-win-x64.zip」夸克网盘极速分流\n/~d8f33d0zYK~:/\n链接：https://pan.quark.cn/s/831705410972"
+        },
         assets: {
           label: "夸克网盘（缓存包）",
           url: "https://pan.quark.cn/s/1ade0a0418de",
@@ -1911,16 +1924,22 @@
         }
       };
 
-      $("dg-copy-pan-assets")?.addEventListener("click", async () => {
-        const p = PAN_MIRRORS.assets;
+      async function copyPanShare(kind) {
+        const p = PAN_MIRRORS[kind];
         if (!p) return;
         try {
           await navigator.clipboard.writeText(p.shareText);
-          showToast("✓ 已复制夸克口令与链接，打开夸克即可秒下");
+          showToast(`✓ 已复制${p.label}口令与链接，打开夸克即可秒下`);
         } catch {
-          prompt("请复制下方夸克网盘分享口令：", p.shareText);
+          prompt(`请复制下方${p.label}分享口令：`, p.shareText);
         }
+      }
+
+      $("dg-copy-pan-app")?.addEventListener("click", () => copyPanShare("app"));
+      $("dg-link-pan-app")?.addEventListener("click", () => {
+        showToast("☁️ 正在打开夸克网盘极速分流（主程序安装包）");
       });
+      $("dg-copy-pan-assets")?.addEventListener("click", () => copyPanShare("assets"));
       $("dg-link-pan-assets")?.addEventListener("click", () => {
         showToast("☁️ 正在打开夸克网盘极速分流（视觉缓存包）");
       });
@@ -1932,6 +1951,13 @@
         $("dg-links-box").hidden = false;
         const appMb = pl.app?.size_bytes ? (pl.app.size_bytes / 1048576).toFixed(1) + " MB" : "完整版";
         $("dg-meta-app").textContent = appMb;
+        if (PAN_MIRRORS.app?.url) {
+          $("dg-link-pan-app").href = PAN_MIRRORS.app.url;
+          $("dg-meta-pan-app").textContent = appMb + " · 国内推荐";
+          $("dg-row-pan-app").hidden = false;
+        } else {
+          $("dg-row-pan-app").hidden = true;
+        }
         if (pl.assets && pl.assets.url) {
           const aMb = pl.assets.size_bytes ? (pl.assets.size_bytes / 1048576).toFixed(1) + " MB" : "AES-256";
           $("dg-meta-assets").textContent = aMb + " · 加密";
