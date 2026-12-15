@@ -654,6 +654,50 @@
     .dl-choice {
       display: flex; flex-direction: column; gap: 10px; margin-top: 10px;
     }
+    .dl-route-box {
+      padding: 10px 12px; border-radius: 14px;
+      border: 2px solid var(--ink); background: var(--bg-subtle);
+      margin-bottom: 10px;
+    }
+    .dl-route-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 8px; font-size: 13px; color: var(--text);
+    }
+    .dl-route-badge {
+      padding: 2px 8px; border-radius: 999px; font-size: 11px;
+      background: var(--green); color: #052214; border: 1.5px solid #1B1B20;
+    }
+    .dl-route-pills {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px;
+    }
+    .dl-route-pill {
+      padding: 7px 10px; border-radius: 10px; border: 2px solid var(--ink);
+      background: var(--surface); color: var(--text); font-size: 12.5px;
+      cursor: pointer; text-align: center; box-shadow: 2px 2px 0 #1B1B20;
+      transition: transform 140ms var(--spring), background 140ms, box-shadow 140ms;
+    }
+    .dl-route-pill:hover { transform: translate(-1px, -1px); background: var(--yellow-soft); color: #1B1B20; }
+    .dl-route-pill.is-on {
+      background: var(--yellow); color: #1B1B20;
+      box-shadow: 3px 3px 0 #1B1B20; transform: translate(-1px, -1px);
+    }
+    .dl-route-note {
+      margin-top: 7px; font-size: 11.5px; color: var(--text-2);
+      font-family: system-ui, sans-serif; line-height: 1.45;
+    }
+    .dl-row {
+      display: flex; align-items: stretch; gap: 8px;
+    }
+    .dl-row .dl-choice-btn { flex: 1; min-width: 0; }
+    .dl-copy-mini {
+      flex: 0 0 auto; padding: 0 12px; border-radius: 14px;
+      border: 2.5px solid var(--ink); background: var(--surface); color: var(--text);
+      font-size: 13px; cursor: pointer; box-shadow: 3px 3px 0 #1B1B20;
+      transition: transform 120ms, background 120ms;
+      white-space: nowrap;
+    }
+    .dl-copy-mini:hover { background: var(--yellow-soft); color: #1B1B20; transform: translate(-1px, -1px); }
+    .dl-copy-mini:active { transform: translate(2px, 2px); box-shadow: none; }
     .dl-choice-btn {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       padding: 12px 16px; border-radius: 14px; border: 2.5px solid var(--ink);
@@ -1486,15 +1530,34 @@
         </div>
       </div>
       <div id="dg-links-box" hidden>
+        <div class="dl-route-box">
+          <div class="dl-route-head">
+            <span>🚀 选择下载线路</span>
+            <span id="dg-route-badge" class="dl-route-badge">国内免梯加速</span>
+          </div>
+          <div class="dl-route-pills" id="dg-route-pills">
+            <button type="button" class="dl-route-pill is-on" data-route="ghfast">⚡ 国内高速 1</button>
+            <button type="button" class="dl-route-pill" data-route="ghproxy">⚡ 国内高速 2</button>
+            <button type="button" class="dl-route-pill" data-route="nxnow">⚡ 国内高速 3</button>
+            <button type="button" class="dl-route-pill" data-route="origin">🌐 GitHub 原线</button>
+          </div>
+          <div class="dl-route-note" id="dg-route-note">默认已切「国内高速 1」；若某条线路偏慢，切换其他高速线或点右侧「📋 复制」粘贴到迅雷 / IDM 多线程秒下。</div>
+        </div>
         <div class="dl-choice">
-          <a id="dg-link-app" class="dl-choice-btn" href="#" download>
-            <span>① 下载主程序安装包</span>
-            <span id="dg-meta-app" class="dl-choice-meta">--</span>
-          </a>
-          <a id="dg-link-assets" class="dl-choice-btn is-alt" href="#" download hidden>
-            <span>② 下载剪映视觉缓存包</span>
-            <span id="dg-meta-assets" class="dl-choice-meta">--</span>
-          </a>
+          <div class="dl-row">
+            <a id="dg-link-app" class="dl-choice-btn" href="#" download>
+              <span>① 下载主程序安装包</span>
+              <span id="dg-meta-app" class="dl-choice-meta">--</span>
+            </a>
+            <button id="dg-copy-app" class="dl-copy-mini" type="button" title="复制当前线路直链到迅雷/IDM">📋 复制</button>
+          </div>
+          <div class="dl-row" id="dg-row-assets" hidden>
+            <a id="dg-link-assets" class="dl-choice-btn is-alt" href="#" download>
+              <span>② 下载剪映视觉缓存包</span>
+              <span id="dg-meta-assets" class="dl-choice-meta">--</span>
+            </a>
+            <button id="dg-copy-assets" class="dl-copy-mini" type="button" title="复制当前线路直链到迅雷/IDM">📋 复制</button>
+          </div>
           <button id="dg-btn-copy-ai" class="dl-choice-btn is-alt" type="button" hidden style="border-style:dashed">
             <span id="dg-ai-btn-title">③ 复制内置 DeepSeek 共享串</span>
             <span class="dl-choice-meta">QS-AI1 · 密文</span>
@@ -1759,20 +1822,92 @@
         const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64ToBytes(gate.iv) }, key, b64ToBytes(gate.ct));
         return JSON.parse(new TextDecoder().decode(plain));
       }
+      // 多线路国内加速通道（实测可用 HTTP 206 ZIP 流 + GitHub 原线兜底，不改原网址）
+      const DL_ROUTES = {
+        ghfast:  { name: "⚡ 国内高速 1", badge: "国内免梯加速", prefix: "https://ghfast.top/", note: "当前走 ghfast.top 国内加速通道；若速度慢可秒切高速 2 / 3，或点右侧「📋 复制」丢进迅雷 / IDM。" },
+        ghproxy: { name: "⚡ 国内高速 2", badge: "国内备用加速", prefix: "https://gh-proxy.com/", note: "当前走 gh-proxy.com 国内备用通道；适合高峰期分流下载。" },
+        nxnow:   { name: "⚡ 国内高速 3", badge: "国内分流加速", prefix: "https://gh.nxnow.top/", note: "当前走 gh.nxnow.top 国内分流通道；前两条拥堵时可切换此线。" },
+        origin:  { name: "🌐 GitHub 原线", badge: "官方直连", prefix: "", note: "当前直连 GitHub 官方源；适合已开代理/科学上网或海外网络环境。" }
+      };
+      let currentRouteKey = "ghfast";
+      try {
+        const savedRoute = localStorage.getItem("qs_dl_route");
+        if (savedRoute && DL_ROUTES[savedRoute]) currentRouteKey = savedRoute;
+      } catch {}
+
+      function applyRouteUrl(rawUrl, routeKey) {
+        if (!rawUrl) return "#";
+        const r = DL_ROUTES[routeKey] || DL_ROUTES.ghfast;
+        if (!r.prefix) return rawUrl;
+        if (/^https:\/\/github\.com\//i.test(rawUrl)) return r.prefix + rawUrl;
+        return rawUrl;
+      }
+
+      function refreshDownloadRouteUI() {
+        const r = DL_ROUTES[currentRouteKey] || DL_ROUTES.ghfast;
+        document.querySelectorAll("#dg-route-pills .dl-route-pill").forEach((btn) => {
+          btn.classList.toggle("is-on", btn.getAttribute("data-route") === currentRouteKey);
+        });
+        const badge = $("dg-route-badge");
+        if (badge) badge.textContent = r.badge;
+        const note = $("dg-route-note");
+        if (note) note.textContent = r.note;
+        if (unlockedPayload) {
+          if (unlockedPayload.app?.url) {
+            $("dg-link-app").href = applyRouteUrl(unlockedPayload.app.url, currentRouteKey);
+          }
+          if (unlockedPayload.assets?.url) {
+            $("dg-link-assets").href = applyRouteUrl(unlockedPayload.assets.url, currentRouteKey);
+          }
+        }
+      }
+
+      document.querySelectorAll("#dg-route-pills .dl-route-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const rk = btn.getAttribute("data-route");
+          if (!rk || !DL_ROUTES[rk]) return;
+          currentRouteKey = rk;
+          try { localStorage.setItem("qs_dl_route", rk); } catch {}
+          refreshDownloadRouteUI();
+          showToast("✓ 已切换至 " + DL_ROUTES[rk].name);
+        });
+      });
+
+      async function copyRouteLink(rawUrl, label) {
+        const url = applyRouteUrl(rawUrl, currentRouteKey);
+        if (!url || url === "#") return;
+        try {
+          await navigator.clipboard.writeText(url);
+          showToast(`✓ 已复制${label}（${DL_ROUTES[currentRouteKey].name}），可粘进迅雷/IDM`);
+        } catch {
+          prompt(`请复制下方${label}下载链接：`, url);
+        }
+      }
+
+      $("dg-copy-app")?.addEventListener("click", () => copyRouteLink(unlockedPayload?.app?.url, "主程序链接"));
+      $("dg-copy-assets")?.addEventListener("click", () => copyRouteLink(unlockedPayload?.assets?.url, "缓存包链接"));
+      $("dg-link-app")?.addEventListener("click", () => {
+        showToast(`🚀 正在通过「${DL_ROUTES[currentRouteKey].name}」下载主程序，若慢请换线`);
+      });
+      $("dg-link-assets")?.addEventListener("click", () => {
+        showToast(`🚀 正在通过「${DL_ROUTES[currentRouteKey].name}」下载缓存包，若慢请换线`);
+      });
+
       function renderUnlockedLinks(pl) {
         unlockedPayload = pl;
-        $("dg-title").textContent = "已解锁 · 选择下载";
+        $("dg-title").textContent = "已解锁 · 选择加速下载";
         $("dg-form-box").hidden = true;
         $("dg-links-box").hidden = false;
         const appMb = pl.app?.size_bytes ? (pl.app.size_bytes / 1048576).toFixed(1) + " MB" : "完整版";
-        $("dg-link-app").href = pl.app.url;
         $("dg-meta-app").textContent = appMb;
         if (pl.assets && pl.assets.url) {
           const aMb = pl.assets.size_bytes ? (pl.assets.size_bytes / 1048576).toFixed(1) + " MB" : "AES-256";
-          $("dg-link-assets").href = pl.assets.url;
           $("dg-meta-assets").textContent = aMb + " · 加密";
-          $("dg-link-assets").hidden = false;
+          $("dg-row-assets").hidden = false;
+        } else {
+          $("dg-row-assets").hidden = true;
         }
+        refreshDownloadRouteUI();
         const aiBtn = $("dg-btn-copy-ai");
         if (aiBtn) {
           if (pl.ai_share_token) {
