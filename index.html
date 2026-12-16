@@ -294,14 +294,15 @@
       flex-direction: column;
       align-items: flex-start;
       gap: 24px;
-      max-width: 440px;
+      max-width: 500px;
     }
     .cc-hero-h1 {
-      font-size: clamp(40px, 4.2vw, 62px);
+      font-size: clamp(38px, 3.7vw, 56px);
       font-weight: 600;
-      line-height: 1.2;
+      line-height: 1.22;
       color: #ffffff;
       letter-spacing: -0.015em;
+      white-space: nowrap;
     }
     .cc-hero-sub {
       font-size: 18px;
@@ -371,25 +372,60 @@
       transition: opacity 0.65s var(--ease);
       display: flex;
       flex-direction: column;
-      padding: 18px 20px 68px;
-      background: radial-gradient(85% 85% at 50% 10%, rgba(0, 202, 224, 0.14), #090b10 72%);
+      justify-content: space-between;
+      padding: 16px 18px 66px;
+      background: #080a0e;
+      overflow: hidden;
     }
     .cc-hero-slide[data-active="true"] {
       opacity: 1;
       pointer-events: auto;
     }
+    .cc-hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 6.2s ease-out;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+    .cc-hero-slide[data-active="true"] .cc-hero-img {
+      transform: scale(1);
+    }
+    .cc-hero-shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(6, 9, 15, 0.04) 0%, rgba(6, 9, 15, 0) 64%, rgba(6, 9, 15, 0.72) 100%);
+      pointer-events: none;
+    }
     .cc-slide-top {
+      position: relative;
+      z-index: 4;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       font-size: 12px;
-      color: var(--text-60);
-      margin-bottom: 12px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .cc-slide-title-pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(8, 12, 20, 0.68);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid hsla(0, 0%, 100%, 0.14);
+      font-weight: 500;
     }
     .cc-slide-chip {
-      padding: 3px 10px;
+      padding: 4px 11px;
       border-radius: 99px;
-      background: rgba(0, 202, 224, 0.16);
+      background: rgba(8, 18, 28, 0.76);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(44, 234, 255, 0.38);
       color: var(--cyan-hi);
       font-weight: 600;
       font-size: 11px;
@@ -582,17 +618,28 @@
     .cc-bento-bg {
       position: absolute;
       inset: 0;
-      transition: transform 0.35s ease;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s var(--ease);
       pointer-events: none;
     }
-    .cc-bento-card:hover .cc-bento-bg { transform: scale(1.03); }
+    .cc-bento-card:hover .cc-bento-bg { transform: scale(1.055); }
+    .cc-bento-shade {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(180deg, rgba(6, 9, 15, 0.08) 0%, rgba(6, 9, 15, 0.12) 48%, rgba(6, 9, 15, 0.88) 88%, rgba(6, 9, 15, 0.96) 100%);
+      pointer-events: none;
+    }
+    .cc-bento-card:hover {
+      border-color: rgba(44, 234, 255, 0.36);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.6);
+    }
     .cc-bento-visual {
       position: relative;
       z-index: 2;
       flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
     .cc-bento-foot {
       position: relative;
@@ -687,16 +734,49 @@
 
     .cc-pro-stage {
       flex: 1;
-      min-height: 460px;
+      min-height: 480px;
       border-radius: 28px;
-      background: radial-gradient(70% 80% at 60% 20%, rgba(0, 202, 224, 0.12), #0a0d14 75%);
-      border: 1px solid hsla(0, 0%, 100%, 0.1);
-      padding: 26px;
+      background: #080b12;
+      border: 1px solid hsla(0, 0%, 100%, 0.12);
+      padding: 20px 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       position: relative;
       overflow: hidden;
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.72);
+    }
+    .cc-pro-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      animation: proFadeIn 0.42s var(--ease);
+      pointer-events: none;
+    }
+    @keyframes proFadeIn { from { opacity: 0.25; transform: scale(1.03); } to { opacity: 1; transform: scale(1); } }
+    .cc-pro-shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(6, 9, 15, 0.56) 0%, rgba(6, 9, 15, 0.04) 24%, rgba(6, 9, 15, 0.06) 72%, rgba(6, 9, 15, 0.88) 100%);
+      pointer-events: none;
+    }
+    .cc-pro-top, .cc-pro-bottom {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .cc-pro-bottom {
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(8, 12, 20, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid hsla(0, 0%, 100%, 0.12);
     }
     @media (max-width: 960px) {
       .cc-pro-layout { flex-direction: column; }
@@ -721,35 +801,45 @@
     }
     .cc-scene-card {
       position: relative;
-      height: 310px;
+      height: 340px;
       border-radius: 24px;
       overflow: hidden;
-      border: 1px solid hsla(0, 0%, 100%, 0.1);
-      padding: 22px 16px;
+      background: #080b11;
+      border: 1px solid hsla(0, 0%, 100%, 0.12);
+      padding: 22px 18px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      text-align: center;
-      transition: transform 0.25s var(--ease), border-color 0.25s;
+      justify-content: flex-end;
+      text-align: left;
+      transition: transform 0.28s var(--ease), border-color 0.25s, box-shadow 0.28s;
     }
     .cc-scene-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(44, 234, 255, 0.42);
+      transform: translateY(-5px);
+      border-color: rgba(44, 234, 255, 0.48);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72);
     }
-    .cc-scene-icon {
-      width: 58px;
-      height: 58px;
-      margin: 28px auto 0;
-      border-radius: 18px;
-      background: hsla(0, 0%, 100%, 0.08);
-      border: 1px solid hsla(0, 0%, 100%, 0.14);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
+    .cc-scene-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s var(--ease);
+      pointer-events: none;
     }
-    .cc-scene-title { font-size: 16px; font-weight: 600; color: #ffffff; margin-bottom: 8px; }
-    .cc-scene-tags { font-size: 13px; color: var(--text-80); line-height: 1.55; }
+    .cc-scene-card:hover .cc-scene-img { transform: scale(1.06); }
+    .cc-scene-shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(6, 9, 15, 0.05) 0%, rgba(6, 9, 15, 0.14) 46%, rgba(6, 9, 15, 0.88) 80%, rgba(6, 9, 15, 0.96) 100%);
+      pointer-events: none;
+    }
+    .cc-scene-body {
+      position: relative;
+      z-index: 2;
+    }
+    .cc-scene-title { font-size: 17px; font-weight: 700; color: #ffffff; margin-bottom: 6px; }
+    .cc-scene-tags { font-size: 12.5px; color: var(--text-80); line-height: 1.55; }
 
     /* ==================== 6. PRESERVED EASTER EGG STAGE & FLOATING DUO ==================== */
     .hero-egg-peek {
@@ -1158,141 +1248,30 @@
         </div>
       </div>
 
-      <!-- 右侧 16:9 动态演示舞台（4 Slide 自动轮播 + 手动点击切换） -->
+      <!-- 右侧 16:9 动态演示舞台（4 Slide 高清图自动轮播 + 手动点击切换） -->
       <div class="cc-hero-right" id="hero-stage">
-        <!-- Slide 0: 巧映×剪映草稿 -->
+        <!-- Slide 0: 巧映×剪映草稿（实机四分区工作台高清图） -->
         <div class="cc-hero-slide" data-slide="0" data-active="true">
-          <div class="cc-slide-top">
-            <span>巧映专业版 v2.0 · 四分区多轨工作台</span>
-            <span class="cc-slide-chip">draft_content.json 双向互通</span>
-          </div>
-          <div class="cc-slide-canvas">
-            <div style="display:grid;grid-template-columns:1fr 1.1fr 0.9fr;gap:10px;flex:1;margin-bottom:10px">
-              <div style="background:#141720;border-radius:8px;padding:10px;font-size:11px;color:var(--text-60)">
-                <div style="color:var(--cyan-hi);font-weight:700;margin-bottom:6px">8 大剪映资源库</div>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px">
-                  <div style="background:#1d222e;padding:6px;border-radius:5px">240 原生花字</div>
-                  <div style="background:#1d222e;padding:6px;border-radius:5px">180 动态贴纸</div>
-                  <div style="background:#1d222e;padding:6px;border-radius:5px">56 LUT滤镜</div>
-                  <div style="background:#1d222e;padding:6px;border-radius:5px">80 AI配音</div>
-                </div>
-              </div>
-              <div style="background:#080a0e;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(44,234,255,0.3);position:relative">
-                <span style="position:absolute;top:6px;left:8px;font-size:10px;color:var(--text-60)" id="ly-badge">LY · 12.16</span>
-                <div style="font-size:18px;font-weight:800;color:#ffd60a;border:1px dashed rgba(44,234,255,0.7);padding:4px 10px;border-radius:6px">多轨磁吸精剪</div>
-                <div style="font-family:monospace;font-size:10.5px;color:var(--cyan-hi);margin-top:8px" id="tc-live">00:00:08:24 · 60FPS</div>
-              </div>
-              <div style="background:#141720;border-radius:8px;padding:10px;font-size:11px;color:var(--text-60);display:flex;flex-direction:column;gap:7px">
-                <div style="color:#fff;font-weight:700">画面 · 调色 · 蒙版</div>
-                <div style="height:5px;border-radius:99px;background:#232836;overflow:hidden"><i style="display:block;width:72%;height:100%;background:var(--cyan-hi)"></i></div>
-                <div style="height:5px;border-radius:99px;background:#232836;overflow:hidden"><i style="display:block;width:54%;height:100%;background:#38bdf8"></i></div>
-                <div style="height:5px;border-radius:99px;background:#232836;overflow:hidden"><i style="display:block;width:88%;height:100%;background:#00ffe4"></i></div>
-              </div>
-            </div>
-            <div class="cc-mock-tracks">
-              <div class="cc-scan-line"></div>
-              <div class="cc-mock-bar-row">
-                <div class="cc-mock-seg" style="width:32%;background:#4a2b1a;color:#fed7aa">EDT 花字：爆款开场字幕</div>
-                <div class="cc-mock-seg" style="width:28%;background:#3b2254;color:#e9d5ff">前景动态贴纸 ×3</div>
-                <div class="cc-mock-seg" style="width:35%;background:#212c56;color:#bfdbfe">画面特效 + 电影 LUT</div>
-              </div>
-              <div class="cc-mock-bar-row">
-                <div class="cc-mock-seg" style="width:24%;background:#183a47;color:#cffafe">主轨 01 · 展示</div>
-                <div class="cc-mock-seg" style="width:26%;background:#183244;color:#cffafe">主轨 02 · 特写</div>
-                <div class="cc-mock-seg" style="width:24%;background:#183a47;color:#cffafe">主轨 03 · 实拍</div>
-                <div class="cc-mock-seg" style="width:22%;background:#1c3042;color:#7dd3fc">尾镜 · 门店</div>
-              </div>
-              <div class="cc-mock-bar-row">
-                <div class="cc-mock-seg" style="width:65%;background:#163a2c;color:#bbf7d0">AI 配音轨（80款普通话轮换 + 自动闪避 BGM）</div>
-                <div class="cc-mock-seg" style="width:30%;background:#1d352a;color:#86efac">23款清爽音效</div>
-              </div>
-            </div>
-          </div>
+          <img class="cc-hero-img" src="./assets/showcase/hero_slide_0.jpg" alt="巧映专业版 v2.0 四分区多轨工作台">
+          <div class="cc-hero-shade"></div>
         </div>
 
-        <!-- Slide 1: 拆镜批剪 -->
+        <!-- Slide 1: 拆镜批剪（AI 生图双屏激光拆镜大片） -->
         <div class="cc-hero-slide" data-slide="1" data-active="false">
-          <div class="cc-slide-top">
-            <span>AI 多模态视觉强拆镜 · 严格对齐 ≤10 组文件夹</span>
-            <span class="cc-slide-chip">整轮轮询零重样</span>
-          </div>
-          <div class="cc-slide-canvas">
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1;margin-bottom:10px">
-              <div style="background:#080a0e;border-radius:10px;border:1px solid hsla(0,0%,100%,0.12);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px">
-                <span style="font-size:11px;color:var(--text-60);margin-bottom:6px">参考爆款原片（左屏对照）</span>
-                <div style="font-size:20px;font-weight:700;color:#fff">精准切点 0.00s → 18.4s</div>
-                <div style="font-size:11.5px;color:var(--cyan-hi);margin-top:6px">AI 自动剔除运镜误切 · 吸附峰值帧</div>
-              </div>
-              <div style="background:#080a0e;border-radius:10px;border:1px solid rgba(44,234,255,0.45);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px">
-                <span style="font-size:11px;color:var(--cyan-hi);margin-bottom:6px">智能替换预览（右屏对照）</span>
-                <div style="font-size:20px;font-weight:700;color:#00ffe4">单批 20~100 条不撞片</div>
-                <div style="font-size:11.5px;color:var(--text-60);margin-top:6px">禁 AI 素材 · 严筛横屏 · 一键 + 尾镜</div>
-              </div>
-            </div>
-            <div style="display:flex;gap:6px">
-              <div class="cc-mock-seg" style="flex:1;height:28px;background:#192c38;color:#fff">槽位1·开场</div>
-              <div class="cc-mock-seg" style="flex:1;height:28px;background:#192c38;color:#fff">槽位2·拆机</div>
-              <div class="cc-mock-seg" style="flex:1;height:28px;background:#192c38;color:#fff">槽位3·电芯</div>
-              <div class="cc-mock-seg" style="flex:1;height:28px;background:#192c38;color:#fff">槽位4·装机</div>
-              <div class="cc-mock-seg" style="flex:1;height:28px;background:rgba(0,202,224,0.28);color:var(--cyan-hi)">尾镜·师傅</div>
-            </div>
-          </div>
+          <img class="cc-hero-img" src="./assets/showcase/hero_slide_1.jpg" alt="AI 多模态视觉强拆镜双屏对照">
+          <div class="cc-hero-shade"></div>
         </div>
 
-        <!-- Slide 2: 一条龙矩阵 -->
+        <!-- Slide 2: 一条龙矩阵（AI 生图未来短视频渲染工厂大片） -->
         <div class="cc-hero-slide" data-slide="2" data-active="false">
-          <div class="cc-slide-top">
-            <span>一条龙文案直出矩阵 · L1 增量索引 + L2 100GB 本地热池</span>
-            <span class="cc-slide-chip">60FPS 满速硬编</span>
-          </div>
-          <div class="cc-slide-canvas">
-            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px">
-              <div style="background:#141822;padding:12px;border-radius:10px;border:1px solid hsla(0,0%,100%,0.08)">
-                <div style="font-size:11px;color:var(--text-60)">文案轮换</div>
-                <div style="font-size:20px;font-weight:700;color:#fff;margin-top:4px">每 20 条</div>
-              </div>
-              <div style="background:#141822;padding:12px;border-radius:10px;border:1px solid rgba(44,234,255,0.3)">
-                <div style="font-size:11px;color:var(--text-60)">无红花字</div>
-                <div style="font-size:20px;font-weight:700;color:var(--cyan-hi);margin-top:4px">每 5 条</div>
-              </div>
-              <div style="background:#141822;padding:12px;border-radius:10px;border:1px solid hsla(0,0%,100%,0.08)">
-                <div style="font-size:11px;color:var(--text-60)">剪映 BGM</div>
-                <div style="font-size:20px;font-weight:700;color:#fff;margin-top:4px">每 5 条</div>
-              </div>
-              <div style="background:#141822;padding:12px;border-radius:10px;border:1px solid rgba(255,62,138,0.35)">
-                <div style="font-size:11px;color:var(--text-60)">AI 配音</div>
-                <div style="font-size:20px;font-weight:700;color:#ff85b3;margin-top:4px">80 音色</div>
-              </div>
-            </div>
-            <div style="background:#0c0f16;padding:14px;border-radius:10px;border:1px solid hsla(0,0%,100%,0.08)">
-              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px">
-                <span>双路无锁 CUDA 渲染队列（L1 1~50 · L2 51~100）</span>
-                <span style="color:var(--cyan-hi);font-weight:700">100% 本地读盘 · 0 断流</span>
-              </div>
-              <div style="height:8px;border-radius:99px;background:#1e2330;overflow:hidden">
-                <div style="width:84%;height:100%;background:var(--cta-grad)"></div>
-              </div>
-            </div>
-          </div>
+          <img class="cc-hero-img" src="./assets/showcase/hero_slide_2.jpg" alt="一条龙文案直出矩阵与 60FPS 满速硬编">
+          <div class="cc-hero-shade"></div>
         </div>
 
-        <!-- Slide 3: 花字×AI配音 -->
+        <!-- Slide 3: 原生花字×AI配音（剪映真花字墙 + AI 声波高清图） -->
         <div class="cc-hero-slide" data-slide="3" data-active="false">
-          <div class="cc-slide-top">
-            <span>原生 EDT 无缺块花字 × 80 款纯普通话 AI 配音</span>
-            <span class="cc-slide-chip">音频峰值归一</span>
-          </div>
-          <div class="cc-slide-canvas" style="justify-content:center;align-items:center;gap:14px">
-            <div style="font-size:32px;font-weight:900;color:#ffd60a;text-shadow:0 4px 16px rgba(0,0,0,0.9);letter-spacing:0.04em" id="huazi-live">
-              十年老店 · 原厂电芯质保
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
-              <span class="cc-slide-chip">19 款无红白名单</span>
-              <span class="cc-slide-chip">21 款安全角贴纸</span>
-              <span class="cc-slide-chip">23 款清爽音效</span>
-              <span class="cc-slide-chip">BGM 稳压 -10dB</span>
-            </div>
-          </div>
+          <img class="cc-hero-img" src="./assets/showcase/hero_slide_3.jpg" alt="原生 EDT 无缺块花字与 80 款普通话 AI 配音">
+          <div class="cc-hero-shade"></div>
         </div>
 
         <!-- 底部悬浮 4 枚毛玻璃胶囊 Tab（1:1 capcut.cn） -->
@@ -1340,37 +1319,42 @@
   <section class="cc-section" id="sec-scenes">
     <h2 class="cc-h2">全能易用 服务各类创作场景</h2>
     <div class="cc-scene-row">
-      <div class="cc-scene-card" style="background:linear-gradient(180deg,#0f202c 0%,#090c12 100%)">
-        <div class="cc-scene-icon">🚀</div>
-        <div>
+      <div class="cc-scene-card">
+        <img class="cc-scene-img" src="./assets/showcase/scene_0.jpg" alt="矩阵批量带货">
+        <div class="cc-scene-shade"></div>
+        <div class="cc-scene-body">
           <div class="cc-scene-title">矩阵批量带货</div>
           <div class="cc-scene-tags">一条龙出片、四维轮换、8层防查重、L2热池</div>
         </div>
       </div>
-      <div class="cc-scene-card" style="background:linear-gradient(180deg,#1a1730 0%,#090c12 100%)">
-        <div class="cc-scene-icon">✂️</div>
-        <div>
+      <div class="cc-scene-card">
+        <img class="cc-scene-img" src="./assets/showcase/scene_1.jpg" alt="爆款参考复刻">
+        <div class="cc-scene-shade"></div>
+        <div class="cc-scene-body">
           <div class="cc-scene-title">爆款参考复刻</div>
           <div class="cc-scene-tags">AI视觉拆镜、双屏对照、10组排阵、一键尾镜</div>
         </div>
       </div>
-      <div class="cc-scene-card" style="background:linear-gradient(180deg,#0e2426 0%,#090c12 100%)">
-        <div class="cc-scene-icon">🎬</div>
-        <div>
+      <div class="cc-scene-card">
+        <img class="cc-scene-img" src="./assets/showcase/scene_2.jpg" alt="专业多轨精剪">
+        <div class="cc-scene-shade"></div>
+        <div class="cc-scene-body">
           <div class="cc-scene-title">专业多轨精剪</div>
           <div class="cc-scene-tags">磁吸时间轴、画布直拖、蒙版调色、变速倒放</div>
         </div>
       </div>
-      <div class="cc-scene-card" style="background:linear-gradient(180deg,#251624 0%,#090c12 100%)">
-        <div class="cc-scene-icon">🎙️</div>
-        <div>
+      <div class="cc-scene-card">
+        <img class="cc-scene-img" src="./assets/showcase/scene_3.jpg" alt="口播与配音二创">
+        <div class="cc-scene-shade"></div>
+        <div class="cc-scene-body">
           <div class="cc-scene-title">口播与配音二创</div>
           <div class="cc-scene-tags">80款普通话、参考音轨提取、BGM闪避、EDT花字</div>
         </div>
       </div>
-      <div class="cc-scene-card" style="background:linear-gradient(180deg,#121c2c 0%,#090c12 100%)">
-        <div class="cc-scene-icon">⇄</div>
-        <div>
+      <div class="cc-scene-card">
+        <img class="cc-scene-img" src="./assets/showcase/scene_4.jpg" alt="剪映草稿协同">
+        <div class="cc-scene-shade"></div>
+        <div class="cc-scene-body">
           <div class="cc-scene-title">剪映草稿协同</div>
           <div class="cc-scene-tags">明文草稿导入、双向回写、便携加密缓存包</div>
         </div>
@@ -1726,15 +1710,11 @@
         segBtns.forEach((b, i) => b.classList.toggle("is-active", i === idx));
         moveSegIndicator(segBtns[idx]);
         bentoGrid.className = "cc-bento-grid " + group.layout;
-        bentoGrid.innerHTML = group.items.map((it) => `
+        bentoGrid.innerHTML = group.items.map((it, itemIdx) => `
           <div class="cc-bento-card ${it.span}">
-            <div class="cc-bento-bg" style="background:${it.grad}"></div>
-            <div class="cc-bento-visual">
-              <div style="text-align:center">
-                <div style="font-size:clamp(28px,3vw,42px);font-weight:800;letter-spacing:-0.02em;color:#fff">${it.big}</div>
-                <div style="font-size:12.5px;color:var(--cyan-hi);margin-top:4px">${it.sub}</div>
-              </div>
-            </div>
+            <img class="cc-bento-bg" src="./assets/showcase/bento_${idx}_${itemIdx}.jpg" alt="${it.tag}" loading="lazy">
+            <div class="cc-bento-shade"></div>
+            <div class="cc-bento-visual"></div>
             <div class="cc-bento-foot">
               <span class="cc-bento-tag">${it.tag}</span>
               <span class="cc-bento-desc">${it.desc}</span>
@@ -1806,20 +1786,15 @@
         });
         const cur = PRO_ITEMS[activeIdx];
         proStage.innerHTML = `
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
-            <span class="cc-slide-chip">${cur.badge}</span>
-            <span style="font-size:12px;color:var(--text-50)">巧映专业版 v2.0 实机能力</span>
-          </div>
-          <div style="margin:auto 0;text-align:center;padding:24px 12px">
-            <div style="font-size:clamp(26px,3vw,40px);font-weight:800;color:#fff;margin-bottom:12px">${cur.kpi}</div>
-            <div style="font-size:15px;color:var(--text-80);max-width:520px;margin:0 auto;line-height:1.7">${cur.preview}</div>
-          </div>
-          <div class="cc-mock-tracks">
-            <div class="cc-scan-line"></div>
-            <div class="cc-mock-bar-row">
-              <div class="cc-mock-seg" style="width:45%;background:rgba(0,202,224,0.22);color:var(--cyan-hi)">${cur.title} · 轨道实时生效</div>
-              <div class="cc-mock-seg" style="width:52%;background:#18202e;color:var(--text-80)">60FPS NVENC / QSV / AMF 硬编直出</div>
+          <img class="cc-pro-img" src="./assets/showcase/pro_${activeIdx}.jpg" alt="${cur.title}">
+          <div class="cc-pro-shade"></div>
+          <div></div>
+          <div class="cc-pro-bottom">
+            <div>
+              <div style="font-size:15px;font-weight:700;color:#fff;margin-bottom:3px">${cur.kpi}</div>
+              <div style="font-size:12.5px;color:var(--text-80)">${cur.preview}</div>
             </div>
+            <span class="cc-slide-chip" style="flex:none">${cur.badge}</span>
           </div>
         `;
       }
