@@ -1853,7 +1853,7 @@
       $("btn-vm-close").addEventListener("click", () => { modalBg.hidden = true; });
       modalBg.addEventListener("click", (e) => { if (e.target === modalBg) modalBg.hidden = true; });
 
-      let gateData = null, unlockedPayload = null;
+      let gateData = null, unlockedPayload = null, latestManifest = null;
       const dgBg = $("dl-gate-bg"), dgPw = $("dg-pw-input"), dgErr = $("dg-err");
       function b64ToBytes(b64) { const bin = atob(b64), out = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out; }
       async function decryptGate(gate, password) {
@@ -1931,6 +1931,14 @@
         dgErr.textContent = "正在校验…";
         try {
           const pl = await decryptGate(gateData, pw);
+          if (latestManifest && latestManifest.download_url) {
+            pl.app = {
+              filename: latestManifest.filename || pl.app?.filename,
+              url: latestManifest.download_url,
+              size_bytes: latestManifest.size_bytes || pl.app?.size_bytes,
+              sha256: latestManifest.sha256 || pl.app?.sha256
+            };
+          }
           try { sessionStorage.setItem("qs_dl_unlocked", JSON.stringify(pl)); } catch {}
           renderUnlockedLinks(pl); showToast("✓ 解锁成功");
         } catch { dgErr.textContent = "密码不正确，请重试"; dgPw.select(); }
@@ -1954,6 +1962,7 @@
       fetch("./latest.json?t=" + Date.now(), { cache: "no-store" })
         .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
         .then((m) => {
+          latestManifest = m;
           const ver = "v" + String(m.version || "2.0.0").replace(/^v/i, "");
           const mb = m.size_bytes ? (m.size_bytes / 1048576).toFixed(1) + " MB" : "完整版";
           $("nav-ver").textContent = "版本 " + ver;
